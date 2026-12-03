@@ -1,0 +1,197 @@
+[
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/options/_SPX.json",
+  "k": "plain",
+  "status": 403,
+  "len": 4543,
+  "ctype": "text/html; charset=UTF-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+ },
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/options/_SPX.json",
+  "k": "ua",
+  "status": 403,
+  "len": 4543,
+  "ctype": "text/html; charset=UTF-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+ },
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/options/_SPX.json",
+  "k": "browser",
+  "status": 200,
+  "len": 14205224,
+  "ctype": "application/json",
+  "server": "cloudflare",
+  "json": {
+   "keys": [
+    "timestamp",
+    "data",
+    "symbol"
+   ],
+   "options": 31870,
+   "ts": "2026-12-03 14:07:18",
+   "sample": {
+    "option": "SPX261218C00200000",
+    "bid": 7139.5,
+    "bid_size": 1,
+    "ask": 7147.2,
+    "ask_size": 1,
+    "iv": 6.2566,
+    "open_interest": 2614,
+    "volume": 2,
+    "delta": 0.9997,
+    "gamma": 0,
+    "vega": 0.0018,
+    "theta": 0,
+    "rho": 0.0938,
+    "theo": 7144.9974,
+    "change": -23.3699,
+    "open": 7181.31,
+    "high": 7181.53,
+    "low": 7181.31,
+    "tick": "up",
+    "last_trade_price": 7181.53,
+    "last_trade_time": "2026-12-02T09:36:32",
+    "percent_change": -0.324361,
+    "prev_day_close": 7210.7998046875
+   }
+  },
+  "head": null
+ },
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/options/_XSP.json",
+  "k": "plain",
+  "status": 403,
+  "len": 4543,
+  "ctype": "text/html; charset=UTF-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+ },
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/options/_XSP.json",
+  "k": "ua",
+  "status": 403,
+  "len": 4543,
+  "ctype": "text/html; charset=UTF-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+ },
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/options/_XSP.json",
+  "k": "browser",
+  "status": 200,
+  "len": 7271169,
+  "ctype": "application/json",
+  "server": "cloudflare",
+  "json": {
+   "keys": [
+    "timestamp",
+    "data",
+    "symbol"
+   ],
+   "options": 16576,
+   "ts": "2026-12-03 14:07:20",
+   "sample": {
+    "option": "XSP261202C00420000",
+    "bid": 0,
+    "bid_size": 0,
+    "ask": 0,
+    "ask_size": 0,
+    "iv": 0,
+    "open_interest": 0,
+    "volume": 0,
+    "delta": 1,
+    "gamma": 0,
+    "vega": 0,
+    "theta": 0,
+    "rho": 0,
+    "theo": 320.431,
+    "change": 0,
+    "open": 0,
+    "high": 0,
+    "low": 0,
+    "tick": "no_change",
+    "last_trade_price": 0,
+    "last_trade_time": null,
+    "percent_change": 0,
+    "prev_day_close": 321.44499206543
+   }
+  },
+  "head": null
+ },
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/quotes/_SPX.json",
+  "k": "plain",
+  "status": 403,
+  "len": 4543,
+  "ctype": "text/html; charset=UTF-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+ },
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/quotes/_SPX.json",
+  "k": "ua",
+  "status": 403,
+  "len": 4543,
+  "ctype": "text/html; charset=UTF-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+ },
+ {
+  "u": "https://cdn.cboe.com/api/global/delayed_quotes/quotes/_SPX.json",
+  "k": "browser",
+  "status": 200,
+  "len": 540,
+  "ctype": "application/json",
+  "server": "cloudflare",
+  "json": {
+   "keys": [
+    "timestamp",
+    "data",
+    "symbol"
+   ],
+   "options": null,
+   "ts": "2026-12-03 14:07:23",
+   "sample": null
+  },
+  "head": null
+ },
+ {
+  "u": "https://www.cboe.com/delayed_quotes/spx/quote_table",
+  "k": "plain",
+  "status": 200,
+  "len": 392897,
+  "ctype": "text/html; charset=utf-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/0rm8.qae7c5nc.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/00ji~pbd3_amw.css\" data-prec"
+ },
+ {
+  "u": "https://www.cboe.com/delayed_quotes/spx/quote_table",
+  "k": "ua",
+  "status": 200,
+  "len": 392897,
+  "ctype": "text/html; charset=utf-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/0rm8.qae7c5nc.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/00ji~pbd3_amw.css\" data-prec"
+ },
+ {
+  "u": "https://www.cboe.com/delayed_quotes/spx/quote_table",
+  "k": "browser",
+  "status": 200,
+  "len": 392897,
+  "ctype": "text/html; charset=utf-8",
+  "server": "cloudflare",
+  "json": null,
+  "head": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/0rm8.qae7c5nc.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/00ji~pbd3_amw.css\" data-prec"
+ }
+]

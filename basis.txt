@@ -1,0 +1,245 @@
+ES15 4498 SPX15 1550 ES60 13649 SPX60 5063 SPXd 752 IRX 753
+{
+ "vsBars15": {
+  "days": 48,
+  "medianAbsDiff": 1.86,
+  "over3pts": 15,
+  "over10pts": 1
+ },
+ "vsBars60": null,
+ "vsFair": {
+  "days": 494,
+  "medianAbsDiff": 7.08,
+  "over3pts": 394,
+  "over10pts": 150
+ },
+ "flagged": [
+  {
+   "d": "2026-09-30",
+   "used": 61.71,
+   "bars15": 58.41,
+   "bars60": null,
+   "fair": 45.55,
+   "daysToExpiry": 78,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-10-01",
+   "used": 59.8,
+   "bars15": 55.99,
+   "bars60": null,
+   "fair": 44.28,
+   "daysToExpiry": 77,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-10-05",
+   "used": 57.55,
+   "bars15": 52.47,
+   "bars60": null,
+   "fair": 43.13,
+   "daysToExpiry": 73,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-10-07",
+   "used": 49.23,
+   "bars15": 52.3,
+   "bars60": null,
+   "fair": 42.39,
+   "daysToExpiry": 71,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-10-14",
+   "used": 52.81,
+   "bars15": 48.55,
+   "bars60": null,
+   "fair": 38.47,
+   "daysToExpiry": 64,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-10-20",
+   "used": 46.43,
+   "bars15": 41.88,
+   "bars60": null,
+   "fair": 34.78,
+   "daysToExpiry": 58,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-10-28",
+   "used": 40.52,
+   "bars15": 34.71,
+   "bars60": null,
+   "fair": 29.22,
+   "daysToExpiry": 50,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-02",
+   "used": 34.85,
+   "bars15": 31.55,
+   "bars60": null,
+   "fair": 25.5,
+   "daysToExpiry": 45,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-13",
+   "used": 23.33,
+   "bars15": 20.1,
+   "bars60": null,
+   "fair": 20.33,
+   "daysToExpiry": 34,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-16",
+   "used": 25.16,
+   "bars15": 21.03,
+   "bars60": null,
+   "fair": 18.21,
+   "daysToExpiry": 31,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-20",
+   "used": 33.11,
+   "bars15": 16.16,
+   "bars60": null,
+   "fair": 14.77,
+   "daysToExpiry": 27,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-23",
+   "used": 20.33,
+   "bars15": 16.06,
+   "bars60": null,
+   "fair": 13.88,
+   "daysToExpiry": 24,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-24",
+   "used": 19.16,
+   "bars15": 15.52,
+   "bars60": null,
+   "fair": 13.34,
+   "daysToExpiry": 23,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-30",
+   "used": 1.77,
+   "bars15": 10.72,
+   "bars60": null,
+   "fair": 10.01,
+   "daysToExpiry": 17,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-12-01",
+   "used": 13.8,
+   "bars15": 10.42,
+   "bars60": null,
+   "fair": 9.7,
+   "daysToExpiry": 16,
+   "expiry": "2026-12-18"
+  }
+ ],
+ "last10": [
+  {
+   "d": "2026-11-18",
+   "used": 16.62,
+   "bars15": 19.55,
+   "bars60": null,
+   "fair": 16.94,
+   "daysToExpiry": 29,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-19",
+   "used": 18.42,
+   "bars15": 18.88,
+   "bars60": null,
+   "fair": 16.04,
+   "daysToExpiry": 28,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-20",
+   "used": 33.11,
+   "bars15": 16.16,
+   "bars60": null,
+   "fair": 14.77,
+   "daysToExpiry": 27,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-23",
+   "used": 20.33,
+   "bars15": 16.06,
+   "bars60": null,
+   "fair": 13.88,
+   "daysToExpiry": 24,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-24",
+   "used": 19.16,
+   "bars15": 15.52,
+   "bars60": null,
+   "fair": 13.34,
+   "daysToExpiry": 23,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-25",
+   "used": 13.97,
+   "bars15": 13.35,
+   "bars60": null,
+   "fair": 12.67,
+   "daysToExpiry": 22,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-27",
+   "used": null,
+   "bars15": 11,
+   "bars60": 8.25,
+   "fair": 11.7,
+   "daysToExpiry": 20,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-11-30",
+   "used": 1.77,
+   "bars15": 10.72,
+   "bars60": null,
+   "fair": 10.01,
+   "daysToExpiry": 17,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-12-01",
+   "used": 13.8,
+   "bars15": 10.42,
+   "bars60": null,
+   "fair": 9.7,
+   "daysToExpiry": 16,
+   "expiry": "2026-12-18"
+  },
+  {
+   "d": "2026-12-02",
+   "used": 12.74,
+   "bars15": 10.96,
+   "bars60": null,
+   "fair": 9.12,
+   "daysToExpiry": 15,
+   "expiry": "2026-12-18"
+  }
+ ]
+}

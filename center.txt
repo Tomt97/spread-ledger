@@ -1,0 +1,302 @@
+rut 3017, oil 3016, ndx 3017, gold 3018, tnx 3017, dxy 3019, n225 2930, dax 3044, spx 3017, vix 3021, vix9 3017, skew 2960, btc 4384, hyg 3017 | ES 60m 13649
+Part A rows 2957 (2015-03-03..2026-12-02)
+{
+ "ridgeAll": [
+  {
+   "lambda": 30,
+   "days": 2207,
+   "maeNoChange": 27.33,
+   "maeModel": 27.41,
+   "gainPts": -0.08,
+   "dmT": -0.33,
+   "directionHit": 54.7,
+   "avgShiftPts": 7.8,
+   "lastYear": {
+    "maeNoChange": 36.38,
+    "maeModel": 38.01
+   }
+  },
+  {
+   "lambda": 300,
+   "days": 2207,
+   "maeNoChange": 27.33,
+   "maeModel": 27.23,
+   "gainPts": 0.1,
+   "dmT": 0.45,
+   "directionHit": 55.8,
+   "avgShiftPts": 7,
+   "lastYear": {
+    "maeNoChange": 36.38,
+    "maeModel": 37.72
+   }
+  },
+  {
+   "lambda": 3000,
+   "days": 2207,
+   "maeNoChange": 27.33,
+   "maeModel": 27.05,
+   "gainPts": 0.28,
+   "dmT": 2.26,
+   "directionHit": 56.6,
+   "avgShiftPts": 3.8,
+   "lastYear": {
+    "maeNoChange": 36.38,
+    "maeModel": 36.82
+   }
+  }
+ ],
+ "ridgeTop6": [
+  {
+   "lambda": 30,
+   "days": 2207,
+   "maeNoChange": 27.33,
+   "maeModel": 27.22,
+   "gainPts": 0.11,
+   "dmT": 0.51,
+   "directionHit": 55.3,
+   "avgShiftPts": 7.1,
+   "lastYear": {
+    "maeNoChange": 36.38,
+    "maeModel": 37.65
+   }
+  },
+  {
+   "lambda": 300,
+   "days": 2207,
+   "maeNoChange": 27.33,
+   "maeModel": 27.14,
+   "gainPts": 0.2,
+   "dmT": 0.96,
+   "directionHit": 55.5,
+   "avgShiftPts": 6.5,
+   "lastYear": {
+    "maeNoChange": 36.38,
+    "maeModel": 37.49
+   }
+  },
+  {
+   "lambda": 3000,
+   "days": 2207,
+   "maeNoChange": 27.33,
+   "maeModel": 27.03,
+   "gainPts": 0.3,
+   "dmT": 2.5,
+   "directionHit": 55.9,
+   "avgShiftPts": 3.7,
+   "lastYear": {
+    "maeNoChange": 36.38,
+    "maeModel": 36.72
+   }
+  }
+ ],
+ "top": [
+  {
+   "f": "vixOvernight",
+   "corr": -0.16,
+   "t": -8.7,
+   "firstHalf": -0.262,
+   "secondHalf": -0.049
+  },
+  {
+   "f": "gap",
+   "corr": 0.155,
+   "t": 8.4,
+   "firstHalf": 0.204,
+   "secondHalf": 0.112
+  },
+  {
+   "f": "n225Today",
+   "corr": 0.065,
+   "t": 3.6,
+   "firstHalf": 0.114,
+   "secondHalf": 0.018
+  },
+  {
+   "f": "opex",
+   "corr": -0.045,
+   "t": -2.4,
+   "firstHalf": -0.042,
+   "secondHalf": -0.048
+  },
+  {
+   "f": "tnxChg",
+   "corr": -0.03,
+   "t": -1.7,
+   "firstHalf": -0.057,
+   "secondHalf": -0.011
+  },
+  {
+   "f": "prevOC",
+   "corr": -0.029,
+   "t": -1.6,
+   "firstHalf": -0.048,
+   "secondHalf": -0.01
+  },
+  {
+   "f": "mon",
+   "corr": 0.03,
+   "t": 1.6,
+   "firstHalf": -0.002,
+   "secondHalf": 0.062
+  },
+  {
+   "f": "tomStart",
+   "corr": 0.026,
+   "t": 1.4,
+   "firstHalf": 0.007,
+   "secondHalf": 0.045
+  },
+  {
+   "f": "fomc",
+   "corr": -0.023,
+   "t": -1.2,
+   "firstHalf": 0,
+   "secondHalf": -0.034
+  },
+  {
+   "f": "prevCC",
+   "corr": -0.02,
+   "t": -1.1,
+   "firstHalf": -0.049,
+   "secondHalf": 0.009
+  }
+ ],
+ "partB": {
+  "10:00": {
+   "days": 465,
+   "maeNoChange": 32.5,
+   "maeMomentum": 32.6,
+   "within10": 22,
+   "within20": 45,
+   "beta": 0.209
+  },
+  "11:00": {
+   "days": 465,
+   "maeNoChange": 27.2,
+   "maeMomentum": 27.3,
+   "within10": 30,
+   "within20": 53,
+   "beta": 0.053
+  },
+  "12:00": {
+   "days": 465,
+   "maeNoChange": 23.3,
+   "maeMomentum": 23.5,
+   "within10": 37,
+   "within20": 62,
+   "beta": 0.057
+  },
+  "13:00": {
+   "days": 465,
+   "maeNoChange": 19.1,
+   "maeMomentum": 19.5,
+   "within10": 44,
+   "within20": 69,
+   "beta": 0.059
+  },
+  "14:00": {
+   "days": 465,
+   "maeNoChange": 15.3,
+   "maeMomentum": 15.5,
+   "within10": 50,
+   "within20": 76,
+   "beta": 0.047
+  },
+  "15:00": {
+   "days": 465,
+   "maeNoChange": 12.5,
+   "maeMomentum": 12.8,
+   "within10": 57,
+   "within20": 82,
+   "beta": 0.048
+  }
+ },
+ "partC": {
+  "10:00": {
+   "days": 465,
+   "cov68": 70.8,
+   "cov84": 84.5,
+   "width68": 72.7,
+   "width84": 105.4,
+   "k68": 0.448,
+   "k84": 0.642
+  },
+  "11:00": {
+   "days": 465,
+   "cov68": 69,
+   "cov84": 84.3,
+   "width68": 61.3,
+   "width84": 87,
+   "k68": 0.405,
+   "k84": 0.583
+  },
+  "12:00": {
+   "days": 465,
+   "cov68": 67.1,
+   "cov84": 84.1,
+   "width68": 50.5,
+   "width84": 75.6,
+   "k68": 0.392,
+   "k84": 0.562
+  },
+  "13:00": {
+   "days": 465,
+   "cov68": 71.6,
+   "cov84": 84.7,
+   "width68": 42.5,
+   "width84": 66.9,
+   "k68": 0.37,
+   "k84": 0.569
+  },
+  "14:00": {
+   "days": 465,
+   "cov68": 70.5,
+   "cov84": 87.1,
+   "width68": 35.3,
+   "width84": 57,
+   "k68": 0.357,
+   "k84": 0.535
+  },
+  "15:00": {
+   "days": 465,
+   "cov68": 68.8,
+   "cov84": 85.6,
+   "width68": 26.9,
+   "width84": 44.8,
+   "k68": 0.384,
+   "k84": 0.618
+  }
+ },
+ "partD": {
+  "prior day high/low": {
+   "tested": 2490,
+   "held": 672,
+   "heldPct": 27
+  },
+  "prior day close": {
+   "tested": 1549,
+   "held": 387,
+   "heldPct": 25
+  },
+  "pivot": {
+   "tested": 1613,
+   "held": 484,
+   "heldPct": 30
+  },
+  "R1/S1": {
+   "tested": 2537,
+   "held": 710,
+   "heldPct": 28
+  },
+  "R2/S2": {
+   "tested": 1365,
+   "held": 390,
+   "heldPct": 28.6
+  },
+  "round numbers (baseline)": {
+   "tested": 7614,
+   "held": 1805,
+   "heldPct": 23.7
+  }
+ }
+}

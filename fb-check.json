@@ -1,0 +1,1692 @@
+{
+ "made": "2026-12-03T14:08:23.389Z",
+ "runs": [
+  {
+   "label": "15m k=4",
+   "bars": 4498,
+   "from": "2026-09-24",
+   "to": "2026-12-03",
+   "signals": {
+    "n": 150,
+    "t1Hit": 58,
+    "avgR": -0.03,
+    "avgPts": -0.75,
+    "winRate": 58.67,
+    "profitFactor": 0.89
+   },
+   "randomSameTrade": {
+    "n": 3000,
+    "t1Hit": 53.8,
+    "avgR": -0.09,
+    "avgPts": -1.38,
+    "winRate": 54.77,
+    "profitFactor": 0.8
+   },
+   "edgeRPerTrade": 0.07,
+   "tStat": 0.85,
+   "medianRiskPts": 14.65,
+   "regularHours": {
+    "n": 45,
+    "t1Hit": 64.44,
+    "avgR": 0.07,
+    "avgPts": -1.36,
+    "winRate": 66.67,
+    "profitFactor": 0.85
+   },
+   "overnight": {
+    "n": 105,
+    "t1Hit": 55.24,
+    "avgR": -0.07,
+    "avgPts": -0.48,
+    "winRate": 55.24,
+    "profitFactor": 0.91
+   },
+   "afterVolSpike": {
+    "n": 30,
+    "t1Hit": 56.67,
+    "avgR": 0.17,
+    "avgPts": 0.33,
+    "winRate": 60,
+    "profitFactor": 1.05
+   },
+   "calm": {
+    "n": 120,
+    "t1Hit": 58.33,
+    "avgR": -0.07,
+    "avgPts": -1.01,
+    "winRate": 58.33,
+    "profitFactor": 0.84
+   },
+   "firstHalf": {
+    "n": 75,
+    "t1Hit": 61.33,
+    "avgR": 0.03,
+    "avgPts": 0.57,
+    "winRate": 62.67,
+    "profitFactor": 1.12
+   },
+   "secondHalf": {
+    "n": 75,
+    "t1Hit": 54.67,
+    "avgR": -0.08,
+    "avgPts": -2.06,
+    "winRate": 54.67,
+    "profitFactor": 0.75
+   },
+   "deepFlush": {
+    "n": 52,
+    "t1Hit": 59.62,
+    "avgR": -0.08,
+    "avgPts": -3.6,
+    "winRate": 61.54,
+    "profitFactor": 0.64
+   },
+   "shallowFlush": {
+    "n": 98,
+    "t1Hit": 57.14,
+    "avgR": 0,
+    "avgPts": 0.77,
+    "winRate": 57.14,
+    "profitFactor": 1.16
+   },
+   "recent": [
+    {
+     "when": "2026-11-25T09:45",
+     "level": 7120.5,
+     "entry": 7122.25,
+     "stop": 7099.14,
+     "t1": 7139.5,
+     "t2": 7171,
+     "got1": false,
+     "pts": -23.11
+    },
+    {
+     "when": "2026-11-25T13:15",
+     "level": 7071,
+     "entry": 7084.75,
+     "stop": 7064.18,
+     "t1": 7094.75,
+     "t2": 7104.25,
+     "got1": false,
+     "pts": -20.57
+    },
+    {
+     "when": "2026-11-30T12:15",
+     "level": 7334.25,
+     "entry": 7344,
+     "stop": 7318.93,
+     "t1": 7352.25,
+     "t2": 7356.5,
+     "got1": true,
+     "pts": 9.31
+    },
+    {
+     "when": "2026-11-30T14:00",
+     "level": 7333.5,
+     "entry": 7334.75,
+     "stop": 7318.84,
+     "t1": 7349.25,
+     "t2": 7354,
+     "got1": true,
+     "pts": 15.69
+    },
+    {
+     "when": "2026-11-30T15:45",
+     "level": 7319.75,
+     "entry": 7341,
+     "stop": 7313.02,
+     "t1": 7349.25,
+     "t2": 7362,
+     "got1": true,
+     "pts": 6.19
+    },
+    {
+     "when": "2026-11-30T17:00",
+     "level": 7320.25,
+     "entry": 7357,
+     "stop": 7312.82,
+     "t1": 7368.75,
+     "t2": 7378.25,
+     "got1": true,
+     "pts": 14.13
+    },
+    {
+     "when": "2026-12-01T06:30",
+     "level": 7355.5,
+     "entry": 7356.75,
+     "stop": 7350.67,
+     "t1": 7361.75,
+     "t2": 7368.75,
+     "got1": true,
+     "pts": 3.75
+    },
+    {
+     "when": "2026-12-01T07:45",
+     "level": 7359,
+     "entry": 7377,
+     "stop": 7350.69,
+     "t1": 7383.75,
+     "t2": 7425.5,
+     "got1": true,
+     "pts": 5.06
+    },
+    {
+     "when": "2026-12-01T15:30",
+     "level": 7364,
+     "entry": 7406.25,
+     "stop": 7357.75,
+     "t1": 7436.5,
+     "t2": 7503.24,
+     "got1": true,
+     "pts": 22.69
+    },
+    {
+     "when": "2026-12-01T23:15",
+     "level": 7407.75,
+     "entry": 7409.5,
+     "stop": 7401.98,
+     "t1": 7422,
+     "t2": 7428.25,
+     "got1": false,
+     "pts": -7.52
+    },
+    {
+     "when": "2026-12-02T07:45",
+     "level": 7384.25,
+     "entry": 7388.25,
+     "stop": 7379.88,
+     "t1": 7397,
+     "t2": 7408,
+     "got1": true,
+     "pts": 11.5
+    },
+    {
+     "when": "2026-12-03T00:00",
+     "level": 7380.5,
+     "entry": 7381.5,
+     "stop": 7374.55,
+     "t1": 7397,
+     "t2": 7403,
+     "got1": true,
+     "pts": 17
+    },
+    {
+     "when": "2026-12-03T01:15",
+     "level": 7390.75,
+     "entry": 7398.5,
+     "stop": 7374.54,
+     "t1": 7408,
+     "t2": 7415.5,
+     "got1": true,
+     "pts": 11.38
+    },
+    {
+     "when": "2026-12-03T10:15",
+     "level": 7359.25,
+     "entry": 7376.5,
+     "stop": 7351.89,
+     "t1": 7383.75,
+     "t2": 7397,
+     "got1": false,
+     "pts": -24.61
+    },
+    {
+     "when": "2026-12-03T13:00",
+     "level": 7336,
+     "entry": 7347.25,
+     "stop": 7314.3,
+     "t1": 7356.5,
+     "t2": 7368.75,
+     "got1": true,
+     "pts": 10
+    }
+   ]
+  },
+  {
+   "label": "15m k=8",
+   "bars": 4498,
+   "from": "2026-09-24",
+   "to": "2026-12-03",
+   "signals": {
+    "n": 84,
+    "t1Hit": 50,
+    "avgR": -0.02,
+    "avgPts": -1.43,
+    "winRate": 51.19,
+    "profitFactor": 0.84
+   },
+   "randomSameTrade": {
+    "n": 1680,
+    "t1Hit": 47.68,
+    "avgR": -0.04,
+    "avgPts": -1.16,
+    "winRate": 49.76,
+    "profitFactor": 0.87
+   },
+   "edgeRPerTrade": 0.02,
+   "tStat": 0.18,
+   "medianRiskPts": 16.9,
+   "regularHours": {
+    "n": 32,
+    "t1Hit": 56.25,
+    "avgR": 0.08,
+    "avgPts": -3.41,
+    "winRate": 56.25,
+    "profitFactor": 0.73
+   },
+   "overnight": {
+    "n": 52,
+    "t1Hit": 46.15,
+    "avgR": -0.07,
+    "avgPts": -0.21,
+    "winRate": 48.08,
+    "profitFactor": 0.97
+   },
+   "afterVolSpike": {
+    "n": 17,
+    "t1Hit": 52.94,
+    "avgR": 0.04,
+    "avgPts": 0.95,
+    "winRate": 52.94,
+    "profitFactor": 1.13
+   },
+   "calm": {
+    "n": 67,
+    "t1Hit": 49.25,
+    "avgR": -0.03,
+    "avgPts": -2.03,
+    "winRate": 50.75,
+    "profitFactor": 0.79
+   },
+   "firstHalf": {
+    "n": 42,
+    "t1Hit": 59.52,
+    "avgR": 0.2,
+    "avgPts": 3.61,
+    "winRate": 59.52,
+    "profitFactor": 1.72
+   },
+   "secondHalf": {
+    "n": 42,
+    "t1Hit": 40.48,
+    "avgR": -0.23,
+    "avgPts": -6.47,
+    "winRate": 42.86,
+    "profitFactor": 0.51
+   },
+   "deepFlush": {
+    "n": 31,
+    "t1Hit": 54.84,
+    "avgR": -0.09,
+    "avgPts": -5.69,
+    "winRate": 58.06,
+    "profitFactor": 0.57
+   },
+   "shallowFlush": {
+    "n": 53,
+    "t1Hit": 47.17,
+    "avgR": 0.03,
+    "avgPts": 1.06,
+    "winRate": 47.17,
+    "profitFactor": 1.16
+   },
+   "recent": [
+    {
+     "when": "2026-11-18T16:45",
+     "level": 7316.75,
+     "entry": 7331.5,
+     "stop": 7303.09,
+     "t1": 7411.25,
+     "t2": 7427.25,
+     "got1": true,
+     "pts": 83.75
+    },
+    {
+     "when": "2026-11-19T15:45",
+     "level": 7308,
+     "entry": 7327.75,
+     "stop": 7290.98,
+     "t1": 7378.25,
+     "t2": 7398,
+     "got1": false,
+     "pts": -36.77
+    },
+    {
+     "when": "2026-11-20T03:15",
+     "level": 7167.75,
+     "entry": 7171,
+     "stop": 7158.9,
+     "t1": 7378.25,
+     "t2": 7398,
+     "got1": false,
+     "pts": -12.1
+    },
+    {
+     "when": "2026-11-20T10:00",
+     "level": 7144.5,
+     "entry": 7157.5,
+     "stop": 7137.34,
+     "t1": 7189,
+     "t2": 7378.25,
+     "got1": false,
+     "pts": -20.16
+    },
+    {
+     "when": "2026-11-20T14:00",
+     "level": 7138.75,
+     "entry": 7152.5,
+     "stop": 7103.48,
+     "t1": 7181.5,
+     "t2": 7378.25,
+     "got1": true,
+     "pts": 21.75
+    },
+    {
+     "when": "2026-11-20T16:00",
+     "level": 7105,
+     "entry": 7114.75,
+     "stop": 7075.83,
+     "t1": 7181.5,
+     "t2": 7378.25,
+     "got1": false,
+     "pts": -38.92
+    },
+    {
+     "when": "2026-11-24T08:30",
+     "level": 7247.5,
+     "entry": 7258.5,
+     "stop": 7242.98,
+     "t1": 7284.25,
+     "t2": 7298.25,
+     "got1": false,
+     "pts": -15.52
+    },
+    {
+     "when": "2026-11-25T08:00",
+     "level": 7144.75,
+     "entry": 7150,
+     "stop": 7119.13,
+     "t1": 7181.5,
+     "t2": 7189,
+     "got1": false,
+     "pts": -30.87
+    },
+    {
+     "when": "2026-11-25T13:15",
+     "level": 7071,
+     "entry": 7084.75,
+     "stop": 7064.18,
+     "t1": 7094.75,
+     "t2": 7104.25,
+     "got1": false,
+     "pts": -20.57
+    },
+    {
+     "when": "2026-11-30T15:45",
+     "level": 7319.75,
+     "entry": 7341,
+     "stop": 7313.02,
+     "t1": 7374.5,
+     "t2": 7398,
+     "got1": true,
+     "pts": 25.13
+    },
+    {
+     "when": "2026-12-02T07:45",
+     "level": 7384.25,
+     "entry": 7388.25,
+     "stop": 7379.88,
+     "t1": 7398,
+     "t2": 7408,
+     "got1": true,
+     "pts": 12.25
+    },
+    {
+     "when": "2026-12-03T00:00",
+     "level": 7380.5,
+     "entry": 7381.5,
+     "stop": 7374.55,
+     "t1": 7398,
+     "t2": 7408,
+     "got1": true,
+     "pts": 19
+    },
+    {
+     "when": "2026-12-03T01:15",
+     "level": 7393,
+     "entry": 7398.5,
+     "stop": 7374.54,
+     "t1": 7408,
+     "t2": 7415.5,
+     "got1": true,
+     "pts": 11.38
+    },
+    {
+     "when": "2026-12-03T10:15",
+     "level": 7359.25,
+     "entry": 7376.5,
+     "stop": 7351.89,
+     "t1": 7383.75,
+     "t2": 7408,
+     "got1": false,
+     "pts": -24.61
+    },
+    {
+     "when": "2026-12-03T13:00",
+     "level": 7336,
+     "entry": 7347.25,
+     "stop": 7314.3,
+     "t1": 7362,
+     "t2": 7374.5,
+     "got1": false,
+     "pts": 12.25
+    }
+   ]
+  },
+  {
+   "label": "15m k=8 STRICT (shelf + elevator down)",
+   "bars": 4498,
+   "from": "2026-09-24",
+   "to": "2026-12-03",
+   "signals": {
+    "n": 60,
+    "t1Hit": 50,
+    "avgR": -0.06,
+    "avgPts": -2.7,
+    "winRate": 51.67,
+    "profitFactor": 0.72
+   },
+   "randomSameTrade": {
+    "n": 1200,
+    "t1Hit": 50.08,
+    "avgR": -0.04,
+    "avgPts": -1.26,
+    "winRate": 52.08,
+    "profitFactor": 0.86
+   },
+   "edgeRPerTrade": -0.03,
+   "tStat": -0.18,
+   "medianRiskPts": 17.39,
+   "regularHours": {
+    "n": 27,
+    "t1Hit": 59.26,
+    "avgR": 0.07,
+    "avgPts": -2.77,
+    "winRate": 59.26,
+    "profitFactor": 0.76
+   },
+   "overnight": {
+    "n": 33,
+    "t1Hit": 42.42,
+    "avgR": -0.18,
+    "avgPts": -2.64,
+    "winRate": 45.45,
+    "profitFactor": 0.68
+   },
+   "afterVolSpike": {
+    "n": 9,
+    "t1Hit": 55.56,
+    "avgR": -0.16,
+    "avgPts": -1.43,
+    "winRate": 55.56,
+    "profitFactor": 0.8
+   },
+   "calm": {
+    "n": 51,
+    "t1Hit": 49.02,
+    "avgR": -0.05,
+    "avgPts": -2.92,
+    "winRate": 50.98,
+    "profitFactor": 0.71
+   },
+   "firstHalf": {
+    "n": 30,
+    "t1Hit": 60,
+    "avgR": 0.06,
+    "avgPts": 2.28,
+    "winRate": 60,
+    "profitFactor": 1.49
+   },
+   "secondHalf": {
+    "n": 30,
+    "t1Hit": 40,
+    "avgR": -0.19,
+    "avgPts": -7.68,
+    "winRate": 43.33,
+    "profitFactor": 0.49
+   },
+   "deepFlush": {
+    "n": 25,
+    "t1Hit": 44,
+    "avgR": -0.34,
+    "avgPts": -10.35,
+    "winRate": 48,
+    "profitFactor": 0.31
+   },
+   "shallowFlush": {
+    "n": 35,
+    "t1Hit": 54.29,
+    "avgR": 0.13,
+    "avgPts": 2.77,
+    "winRate": 54.29,
+    "profitFactor": 1.46
+   },
+   "recent": [
+    {
+     "when": "2026-11-17T09:30",
+     "level": 7402,
+     "entry": 7410.25,
+     "stop": 7394.32,
+     "t1": 7417,
+     "t2": 7427.25,
+     "got1": true,
+     "pts": 5.06
+    },
+    {
+     "when": "2026-11-17T11:00",
+     "level": 7414.75,
+     "entry": 7421.5,
+     "stop": 7394.35,
+     "t1": 7427.25,
+     "t2": 7437.25,
+     "got1": true,
+     "pts": 8.25
+    },
+    {
+     "when": "2026-11-18T14:45",
+     "level": 7363.25,
+     "entry": 7374.5,
+     "stop": 7321.86,
+     "t1": 7411.25,
+     "t2": 7427.25,
+     "got1": false,
+     "pts": -52.64
+    },
+    {
+     "when": "2026-11-18T16:45",
+     "level": 7316.75,
+     "entry": 7331.5,
+     "stop": 7303.09,
+     "t1": 7411.25,
+     "t2": 7427.25,
+     "got1": true,
+     "pts": 83.75
+    },
+    {
+     "when": "2026-11-19T15:45",
+     "level": 7308,
+     "entry": 7327.75,
+     "stop": 7290.98,
+     "t1": 7378.25,
+     "t2": 7398,
+     "got1": false,
+     "pts": -36.77
+    },
+    {
+     "when": "2026-11-20T10:00",
+     "level": 7144.5,
+     "entry": 7157.5,
+     "stop": 7137.34,
+     "t1": 7189,
+     "t2": 7378.25,
+     "got1": false,
+     "pts": -20.16
+    },
+    {
+     "when": "2026-11-20T14:00",
+     "level": 7138.75,
+     "entry": 7152.5,
+     "stop": 7103.48,
+     "t1": 7181.5,
+     "t2": 7378.25,
+     "got1": true,
+     "pts": 21.75
+    },
+    {
+     "when": "2026-11-24T08:30",
+     "level": 7247.5,
+     "entry": 7258.5,
+     "stop": 7242.98,
+     "t1": 7284.25,
+     "t2": 7298.25,
+     "got1": false,
+     "pts": -15.52
+    },
+    {
+     "when": "2026-11-25T08:00",
+     "level": 7144.75,
+     "entry": 7150,
+     "stop": 7119.13,
+     "t1": 7181.5,
+     "t2": 7189,
+     "got1": false,
+     "pts": -30.87
+    },
+    {
+     "when": "2026-11-25T13:15",
+     "level": 7082.5,
+     "entry": 7084.75,
+     "stop": 7064.18,
+     "t1": 7094.75,
+     "t2": 7104.25,
+     "got1": false,
+     "pts": -20.57
+    },
+    {
+     "when": "2026-11-30T15:45",
+     "level": 7319.75,
+     "entry": 7341,
+     "stop": 7313.02,
+     "t1": 7374.5,
+     "t2": 7398,
+     "got1": true,
+     "pts": 25.13
+    },
+    {
+     "when": "2026-12-02T07:45",
+     "level": 7384.25,
+     "entry": 7388.25,
+     "stop": 7379.88,
+     "t1": 7398,
+     "t2": 7408,
+     "got1": true,
+     "pts": 12.25
+    },
+    {
+     "when": "2026-12-03T00:00",
+     "level": 7380.5,
+     "entry": 7381.5,
+     "stop": 7374.55,
+     "t1": 7398,
+     "t2": 7408,
+     "got1": true,
+     "pts": 19
+    },
+    {
+     "when": "2026-12-03T10:15",
+     "level": 7359.25,
+     "entry": 7376.5,
+     "stop": 7351.89,
+     "t1": 7383.75,
+     "t2": 7398,
+     "got1": false,
+     "pts": -24.61
+    },
+    {
+     "when": "2026-12-03T13:00",
+     "level": 7336,
+     "entry": 7347.25,
+     "stop": 7314.3,
+     "t1": 7362,
+     "t2": 7374.5,
+     "got1": false,
+     "pts": 12.25
+    }
+   ]
+  },
+  {
+   "label": "60m k=3",
+   "bars": 13649,
+   "from": "2024-07-14",
+   "to": "2026-12-03",
+   "signals": {
+    "n": 546,
+    "t1Hit": 58.24,
+    "avgR": -0.02,
+    "avgPts": 1.11,
+    "winRate": 59.89,
+    "profitFactor": 1.1
+   },
+   "randomSameTrade": {
+    "n": 10920,
+    "t1Hit": 57.29,
+    "avgR": -0.03,
+    "avgPts": -0.76,
+    "winRate": 59.57,
+    "profitFactor": 0.93
+   },
+   "edgeRPerTrade": 0.01,
+   "tStat": 0.2,
+   "medianRiskPts": 27.55,
+   "regularHours": {
+    "n": 229,
+    "t1Hit": 61.57,
+    "avgR": 0.02,
+    "avgPts": 2.33,
+    "winRate": 64.19,
+    "profitFactor": 1.22
+   },
+   "overnight": {
+    "n": 317,
+    "t1Hit": 55.84,
+    "avgR": -0.05,
+    "avgPts": 0.23,
+    "winRate": 56.78,
+    "profitFactor": 1.02
+   },
+   "afterVolSpike": {
+    "n": 112,
+    "t1Hit": 55.36,
+    "avgR": 0.03,
+    "avgPts": 4.17,
+    "winRate": 57.14,
+    "profitFactor": 1.27
+   },
+   "calm": {
+    "n": 434,
+    "t1Hit": 58.99,
+    "avgR": -0.04,
+    "avgPts": 0.32,
+    "winRate": 60.6,
+    "profitFactor": 1.03
+   },
+   "firstHalf": {
+    "n": 273,
+    "t1Hit": 55.31,
+    "avgR": -0.09,
+    "avgPts": -1.03,
+    "winRate": 57.88,
+    "profitFactor": 0.91
+   },
+   "secondHalf": {
+    "n": 273,
+    "t1Hit": 61.17,
+    "avgR": 0.04,
+    "avgPts": 3.25,
+    "winRate": 61.9,
+    "profitFactor": 1.31
+   },
+   "deepFlush": {
+    "n": 200,
+    "t1Hit": 66.5,
+    "avgR": 0.06,
+    "avgPts": 4.62,
+    "winRate": 70.5,
+    "profitFactor": 1.47
+   },
+   "shallowFlush": {
+    "n": 346,
+    "t1Hit": 53.47,
+    "avgR": -0.07,
+    "avgPts": -0.92,
+    "winRate": 53.76,
+    "profitFactor": 0.92
+   },
+   "recent": [
+    {
+     "when": "2026-10-29T19:00",
+     "level": 7745,
+     "entry": 7754.25,
+     "stop": 7723.32,
+     "t1": 7766.5,
+     "t2": 7778.25,
+     "got1": false,
+     "pts": -30.93
+    },
+    {
+     "when": "2026-11-03T07:00",
+     "level": 7558.25,
+     "entry": 7561.75,
+     "stop": 7544.17,
+     "t1": 7656.25,
+     "t2": 7693.75,
+     "got1": false,
+     "pts": -17.58
+    },
+    {
+     "when": "2026-11-04T05:00",
+     "level": 7546,
+     "entry": 7568,
+     "stop": 7487.21,
+     "t1": 7623.75,
+     "t2": 7656.25,
+     "got1": true,
+     "pts": 63.88
+    },
+    {
+     "when": "2026-11-05T02:00",
+     "level": 7712.75,
+     "entry": 7716,
+     "stop": 7693.03,
+     "t1": 7731,
+     "t2": 7746.25,
+     "got1": false,
+     "pts": -22.97
+    },
+    {
+     "when": "2026-11-12T14:00",
+     "level": 7584,
+     "entry": 7620.5,
+     "stop": 7570.23,
+     "t1": 7633.5,
+     "t2": 7656.25,
+     "got1": true,
+     "pts": 18.69
+    },
+    {
+     "when": "2026-11-12T19:00",
+     "level": 7593.25,
+     "entry": 7622.5,
+     "stop": 7569.7,
+     "t1": 7656.25,
+     "t2": 7671.5,
+     "got1": true,
+     "pts": 25.31
+    },
+    {
+     "when": "2026-11-13T07:00",
+     "level": 7607.25,
+     "entry": 7613,
+     "stop": 7599.57,
+     "t1": 7623.75,
+     "t2": 7633.5,
+     "got1": false,
+     "pts": -13.43
+    },
+    {
+     "when": "2026-11-13T19:00",
+     "level": 7572,
+     "entry": 7577.75,
+     "stop": 7516.57,
+     "t1": 7596.75,
+     "t2": 7620.5,
+     "got1": true,
+     "pts": 14.25
+    },
+    {
+     "when": "2026-11-17T07:00",
+     "level": 7420.25,
+     "entry": 7429,
+     "stop": 7412.6,
+     "t1": 7452.5,
+     "t2": 7469,
+     "got1": false,
+     "pts": -16.4
+    },
+    {
+     "when": "2026-11-17T23:00",
+     "level": 7395.25,
+     "entry": 7412.75,
+     "stop": 7304.58,
+     "t1": 7452.5,
+     "t2": 7570.75,
+     "got1": false,
+     "pts": -108.17
+    },
+    {
+     "when": "2026-11-18T17:00",
+     "level": 7316.75,
+     "entry": 7351.25,
+     "stop": 7301.96,
+     "t1": 7411.25,
+     "t2": 7434.75,
+     "got1": true,
+     "pts": 65.88
+    },
+    {
+     "when": "2026-11-18T23:00",
+     "level": 7363.25,
+     "entry": 7372.25,
+     "stop": 7301.99,
+     "t1": 7411.25,
+     "t2": 7434.75,
+     "got1": true,
+     "pts": 44.88
+    },
+    {
+     "when": "2026-11-25T08:00",
+     "level": 7144.75,
+     "entry": 7155.25,
+     "stop": 7117.16,
+     "t1": 7183.25,
+     "t2": 7216.75,
+     "got1": false,
+     "pts": -38.09
+    },
+    {
+     "when": "2026-12-03T00:00",
+     "level": 7380.5,
+     "entry": 7388.5,
+     "stop": 7373.48,
+     "t1": 7411.25,
+     "t2": 7422,
+     "got1": true,
+     "pts": 25.44
+    },
+    {
+     "when": "2026-12-03T05:00",
+     "level": 7393,
+     "entry": 7410.75,
+     "stop": 7373.66,
+     "t1": 7422,
+     "t2": 7434.75,
+     "got1": false,
+     "pts": -37.09
+    }
+   ]
+  },
+  {
+   "label": "60m k=6",
+   "bars": 13649,
+   "from": "2024-07-14",
+   "to": "2026-12-03",
+   "signals": {
+    "n": 305,
+    "t1Hit": 56.72,
+    "avgR": 0.01,
+    "avgPts": 1.54,
+    "winRate": 57.38,
+    "profitFactor": 1.13
+   },
+   "randomSameTrade": {
+    "n": 6100,
+    "t1Hit": 51.13,
+    "avgR": -0.02,
+    "avgPts": -0.84,
+    "winRate": 54.77,
+    "profitFactor": 0.93
+   },
+   "edgeRPerTrade": 0.03,
+   "tStat": 0.51,
+   "medianRiskPts": 28.83,
+   "regularHours": {
+    "n": 128,
+    "t1Hit": 57.03,
+    "avgR": -0.05,
+    "avgPts": -0.22,
+    "winRate": 57.03,
+    "profitFactor": 0.98
+   },
+   "overnight": {
+    "n": 177,
+    "t1Hit": 56.5,
+    "avgR": 0.05,
+    "avgPts": 2.81,
+    "winRate": 57.63,
+    "profitFactor": 1.26
+   },
+   "afterVolSpike": {
+    "n": 63,
+    "t1Hit": 57.14,
+    "avgR": 0.19,
+    "avgPts": 6.65,
+    "winRate": 57.14,
+    "profitFactor": 1.4
+   },
+   "calm": {
+    "n": 242,
+    "t1Hit": 56.61,
+    "avgR": -0.04,
+    "avgPts": 0.21,
+    "winRate": 57.44,
+    "profitFactor": 1.02
+   },
+   "firstHalf": {
+    "n": 152,
+    "t1Hit": 52.63,
+    "avgR": -0.08,
+    "avgPts": -1.83,
+    "winRate": 53.95,
+    "profitFactor": 0.86
+   },
+   "secondHalf": {
+    "n": 153,
+    "t1Hit": 60.78,
+    "avgR": 0.09,
+    "avgPts": 4.88,
+    "winRate": 60.78,
+    "profitFactor": 1.46
+   },
+   "deepFlush": {
+    "n": 113,
+    "t1Hit": 63.72,
+    "avgR": 0.02,
+    "avgPts": 2.84,
+    "winRate": 63.72,
+    "profitFactor": 1.22
+   },
+   "shallowFlush": {
+    "n": 192,
+    "t1Hit": 52.6,
+    "avgR": 0,
+    "avgPts": 0.77,
+    "winRate": 53.65,
+    "profitFactor": 1.07
+   },
+   "recent": [
+    {
+     "when": "2026-10-22T15:00",
+     "level": 7704.5,
+     "entry": 7712.5,
+     "stop": 7684.19,
+     "t1": 7752.75,
+     "t2": 7767.75,
+     "got1": false,
+     "pts": -28.31
+    },
+    {
+     "when": "2026-10-23T14:00",
+     "level": 7676,
+     "entry": 7691.25,
+     "stop": 7646.76,
+     "t1": 7712.25,
+     "t2": 7742.5,
+     "got1": true,
+     "pts": 28.56
+    },
+    {
+     "when": "2026-10-29T00:00",
+     "level": 7752.25,
+     "entry": 7759.5,
+     "stop": 7740.24,
+     "t1": 7772.75,
+     "t2": 7791.5,
+     "got1": false,
+     "pts": -19.26
+    },
+    {
+     "when": "2026-10-29T05:00",
+     "level": 7751.5,
+     "entry": 7763.25,
+     "stop": 7738.17,
+     "t1": 7772.75,
+     "t2": 7791.5,
+     "got1": false,
+     "pts": -25.08
+    },
+    {
+     "when": "2026-10-29T14:00",
+     "level": 7740,
+     "entry": 7746.25,
+     "stop": 7730.39,
+     "t1": 7768.5,
+     "t2": 7791.5,
+     "got1": false,
+     "pts": -15.86
+    },
+    {
+     "when": "2026-10-29T23:00",
+     "level": 7702.75,
+     "entry": 7706.25,
+     "stop": 7691.59,
+     "t1": 7731,
+     "t2": 7742.5,
+     "got1": false,
+     "pts": -14.66
+    },
+    {
+     "when": "2026-11-03T07:00",
+     "level": 7558.25,
+     "entry": 7561.75,
+     "stop": 7544.17,
+     "t1": 7693.75,
+     "t2": 7712.25,
+     "got1": false,
+     "pts": -17.58
+    },
+    {
+     "when": "2026-11-04T05:00",
+     "level": 7546,
+     "entry": 7568,
+     "stop": 7487.21,
+     "t1": 7633.5,
+     "t2": 7693.75,
+     "got1": true,
+     "pts": 80.56
+    },
+    {
+     "when": "2026-11-12T14:00",
+     "level": 7600.5,
+     "entry": 7620.5,
+     "stop": 7570.23,
+     "t1": 7633.5,
+     "t2": 7671.5,
+     "got1": true,
+     "pts": 22.5
+    },
+    {
+     "when": "2026-11-13T19:00",
+     "level": 7572,
+     "entry": 7577.75,
+     "stop": 7516.57,
+     "t1": 7596.75,
+     "t2": 7633.5,
+     "got1": true,
+     "pts": 14.25
+    },
+    {
+     "when": "2026-11-17T07:00",
+     "level": 7420.25,
+     "entry": 7429,
+     "stop": 7412.6,
+     "t1": 7452.5,
+     "t2": 7469,
+     "got1": false,
+     "pts": -16.4
+    },
+    {
+     "when": "2026-11-17T16:00",
+     "level": 7322.25,
+     "entry": 7348.5,
+     "stop": 7305.07,
+     "t1": 7452.5,
+     "t2": 7469,
+     "got1": false,
+     "pts": -43.43
+    },
+    {
+     "when": "2026-11-17T21:00",
+     "level": 7351.25,
+     "entry": 7366.5,
+     "stop": 7304.6,
+     "t1": 7452.5,
+     "t2": 7596.75,
+     "got1": false,
+     "pts": -61.9
+    },
+    {
+     "when": "2026-11-25T08:00",
+     "level": 7144.75,
+     "entry": 7155.25,
+     "stop": 7117.16,
+     "t1": 7216.75,
+     "t2": 7240.75,
+     "got1": false,
+     "pts": -38.09
+    },
+    {
+     "when": "2026-12-03T00:00",
+     "level": 7380.5,
+     "entry": 7388.5,
+     "stop": 7373.48,
+     "t1": 7411.25,
+     "t2": 7428.25,
+     "got1": true,
+     "pts": 17.06
+    }
+   ]
+  },
+  {
+   "label": "60m k=3 STRICT (shelf + elevator down)",
+   "bars": 13649,
+   "from": "2024-07-14",
+   "to": "2026-12-03",
+   "signals": {
+    "n": 328,
+    "t1Hit": 61.28,
+    "avgR": -0.01,
+    "avgPts": 0.88,
+    "winRate": 62.5,
+    "profitFactor": 1.08
+   },
+   "randomSameTrade": {
+    "n": 6560,
+    "t1Hit": 59.66,
+    "avgR": -0.01,
+    "avgPts": -0.25,
+    "winRate": 61.8,
+    "profitFactor": 0.98
+   },
+   "edgeRPerTrade": 0.01,
+   "tStat": 0.16,
+   "medianRiskPts": 29.09,
+   "regularHours": {
+    "n": 153,
+    "t1Hit": 58.82,
+    "avgR": -0.05,
+    "avgPts": 0.25,
+    "winRate": 60.78,
+    "profitFactor": 1.02
+   },
+   "overnight": {
+    "n": 175,
+    "t1Hit": 63.43,
+    "avgR": 0.03,
+    "avgPts": 1.43,
+    "winRate": 64,
+    "profitFactor": 1.14
+   },
+   "afterVolSpike": {
+    "n": 70,
+    "t1Hit": 58.57,
+    "avgR": 0.06,
+    "avgPts": 5.11,
+    "winRate": 60,
+    "profitFactor": 1.35
+   },
+   "calm": {
+    "n": 258,
+    "t1Hit": 62.02,
+    "avgR": -0.02,
+    "avgPts": -0.27,
+    "winRate": 63.18,
+    "profitFactor": 0.97
+   },
+   "firstHalf": {
+    "n": 164,
+    "t1Hit": 60.37,
+    "avgR": -0.04,
+    "avgPts": 0.01,
+    "winRate": 62.8,
+    "profitFactor": 1
+   },
+   "secondHalf": {
+    "n": 164,
+    "t1Hit": 62.2,
+    "avgR": 0.02,
+    "avgPts": 1.74,
+    "winRate": 62.2,
+    "profitFactor": 1.16
+   },
+   "deepFlush": {
+    "n": 134,
+    "t1Hit": 61.19,
+    "avgR": -0.06,
+    "avgPts": -0.62,
+    "winRate": 63.43,
+    "profitFactor": 0.95
+   },
+   "shallowFlush": {
+    "n": 194,
+    "t1Hit": 61.34,
+    "avgR": 0.03,
+    "avgPts": 1.91,
+    "winRate": 61.86,
+    "profitFactor": 1.2
+   },
+   "recent": [
+    {
+     "when": "2026-10-14T19:00",
+     "level": 7760.25,
+     "entry": 7771.75,
+     "stop": 7739.33,
+     "t1": 7781.75,
+     "t2": 7793,
+     "got1": false,
+     "pts": -32.42
+    },
+    {
+     "when": "2026-10-22T15:00",
+     "level": 7710.25,
+     "entry": 7712.5,
+     "stop": 7684.19,
+     "t1": 7741.25,
+     "t2": 7752.75,
+     "got1": false,
+     "pts": -28.31
+    },
+    {
+     "when": "2026-10-22T20:00",
+     "level": 7686,
+     "entry": 7703.75,
+     "stop": 7674.66,
+     "t1": 7741.25,
+     "t2": 7752.75,
+     "got1": false,
+     "pts": -29.09
+    },
+    {
+     "when": "2026-10-23T14:00",
+     "level": 7676,
+     "entry": 7691.25,
+     "stop": 7646.76,
+     "t1": 7712.25,
+     "t2": 7741.25,
+     "got1": true,
+     "pts": 28.25
+    },
+    {
+     "when": "2026-10-29T00:00",
+     "level": 7752.25,
+     "entry": 7759.5,
+     "stop": 7740.24,
+     "t1": 7772.75,
+     "t2": 7791.5,
+     "got1": false,
+     "pts": -19.26
+    },
+    {
+     "when": "2026-10-29T05:00",
+     "level": 7751.5,
+     "entry": 7763.25,
+     "stop": 7738.17,
+     "t1": 7772.75,
+     "t2": 7791.5,
+     "got1": false,
+     "pts": -25.08
+    },
+    {
+     "when": "2026-10-29T23:00",
+     "level": 7702.75,
+     "entry": 7706.25,
+     "stop": 7691.59,
+     "t1": 7731,
+     "t2": 7742.5,
+     "got1": false,
+     "pts": -14.66
+    },
+    {
+     "when": "2026-11-04T05:00",
+     "level": 7546,
+     "entry": 7568,
+     "stop": 7487.21,
+     "t1": 7623.75,
+     "t2": 7656.25,
+     "got1": true,
+     "pts": 63.88
+    },
+    {
+     "when": "2026-11-12T14:00",
+     "level": 7584,
+     "entry": 7620.5,
+     "stop": 7570.23,
+     "t1": 7633.5,
+     "t2": 7656.25,
+     "got1": true,
+     "pts": 18.69
+    },
+    {
+     "when": "2026-11-12T19:00",
+     "level": 7593.25,
+     "entry": 7622.5,
+     "stop": 7569.7,
+     "t1": 7656.25,
+     "t2": 7671.5,
+     "got1": true,
+     "pts": 25.31
+    },
+    {
+     "when": "2026-11-17T23:00",
+     "level": 7378,
+     "entry": 7412.75,
+     "stop": 7304.58,
+     "t1": 7452.5,
+     "t2": 7570.75,
+     "got1": false,
+     "pts": -108.17
+    },
+    {
+     "when": "2026-11-18T17:00",
+     "level": 7316.75,
+     "entry": 7351.25,
+     "stop": 7301.96,
+     "t1": 7411.25,
+     "t2": 7434.75,
+     "got1": true,
+     "pts": 65.88
+    },
+    {
+     "when": "2026-11-18T23:00",
+     "level": 7363.25,
+     "entry": 7372.25,
+     "stop": 7301.99,
+     "t1": 7411.25,
+     "t2": 7434.75,
+     "got1": true,
+     "pts": 44.88
+    },
+    {
+     "when": "2026-11-25T08:00",
+     "level": 7144.75,
+     "entry": 7155.25,
+     "stop": 7117.16,
+     "t1": 7183.25,
+     "t2": 7216.75,
+     "got1": false,
+     "pts": -38.09
+    },
+    {
+     "when": "2026-12-03T01:00",
+     "level": 7393,
+     "entry": 7409,
+     "stop": 7373.5,
+     "t1": 7422,
+     "t2": 7434.75,
+     "got1": true,
+     "pts": 9.75
+    }
+   ]
+  },
+  {
+   "label": "60m k=6 STRICT (shelf + elevator down)",
+   "bars": 13649,
+   "from": "2024-07-14",
+   "to": "2026-12-03",
+   "signals": {
+    "n": 199,
+    "t1Hit": 61.31,
+    "avgR": 0.06,
+    "avgPts": 1.93,
+    "winRate": 61.81,
+    "profitFactor": 1.17
+   },
+   "randomSameTrade": {
+    "n": 3980,
+    "t1Hit": 54.9,
+    "avgR": 0.01,
+    "avgPts": -0.28,
+    "winRate": 57.36,
+    "profitFactor": 0.98
+   },
+   "edgeRPerTrade": 0.05,
+   "tStat": 0.8,
+   "medianRiskPts": 29.69,
+   "regularHours": {
+    "n": 88,
+    "t1Hit": 61.36,
+    "avgR": 0.02,
+    "avgPts": 1.41,
+    "winRate": 61.36,
+    "profitFactor": 1.11
+   },
+   "overnight": {
+    "n": 111,
+    "t1Hit": 61.26,
+    "avgR": 0.09,
+    "avgPts": 2.33,
+    "winRate": 62.16,
+    "profitFactor": 1.22
+   },
+   "afterVolSpike": {
+    "n": 47,
+    "t1Hit": 57.45,
+    "avgR": 0.06,
+    "avgPts": 1.25,
+    "winRate": 57.45,
+    "profitFactor": 1.07
+   },
+   "calm": {
+    "n": 152,
+    "t1Hit": 62.5,
+    "avgR": 0.06,
+    "avgPts": 2.14,
+    "winRate": 63.16,
+    "profitFactor": 1.22
+   },
+   "firstHalf": {
+    "n": 99,
+    "t1Hit": 57.58,
+    "avgR": -0.01,
+    "avgPts": -0.43,
+    "winRate": 58.59,
+    "profitFactor": 0.97
+   },
+   "secondHalf": {
+    "n": 100,
+    "t1Hit": 65,
+    "avgR": 0.13,
+    "avgPts": 4.26,
+    "winRate": 65,
+    "profitFactor": 1.42
+   },
+   "deepFlush": {
+    "n": 78,
+    "t1Hit": 62.82,
+    "avgR": 0,
+    "avgPts": -0.22,
+    "winRate": 62.82,
+    "profitFactor": 0.98
+   },
+   "shallowFlush": {
+    "n": 121,
+    "t1Hit": 60.33,
+    "avgR": 0.1,
+    "avgPts": 3.31,
+    "winRate": 61.16,
+    "profitFactor": 1.34
+   },
+   "recent": [
+    {
+     "when": "2026-09-30T20:00",
+     "level": 7716,
+     "entry": 7721,
+     "stop": 7703.67,
+     "t1": 7739.25,
+     "t2": 7755.5,
+     "got1": true,
+     "pts": 22.31
+    },
+    {
+     "when": "2026-10-01T01:00",
+     "level": 7712.25,
+     "entry": 7739,
+     "stop": 7703.82,
+     "t1": 7747.5,
+     "t2": 7764.5,
+     "got1": true,
+     "pts": 12.75
+    },
+    {
+     "when": "2026-10-01T17:00",
+     "level": 7707.25,
+     "entry": 7720.75,
+     "stop": 7670.74,
+     "t1": 7739.25,
+     "t2": 7755.5,
+     "got1": true,
+     "pts": 22.56
+    },
+    {
+     "when": "2026-10-01T23:00",
+     "level": 7705.5,
+     "entry": 7733.25,
+     "stop": 7670.68,
+     "t1": 7747.5,
+     "t2": 7764.5,
+     "got1": true,
+     "pts": 18.5
+    },
+    {
+     "when": "2026-10-08T11:00",
+     "level": 7815.75,
+     "entry": 7817.5,
+     "stop": 7801.58,
+     "t1": 7843.25,
+     "t2": 7859.5,
+     "got1": true,
+     "pts": 19.31
+    },
+    {
+     "when": "2026-10-08T18:00",
+     "level": 7802.75,
+     "entry": 7807.5,
+     "stop": 7781.4,
+     "t1": 7843.25,
+     "t2": 7859.5,
+     "got1": true,
+     "pts": 39.81
+    },
+    {
+     "when": "2026-10-14T19:00",
+     "level": 7760.25,
+     "entry": 7771.75,
+     "stop": 7739.33,
+     "t1": 7782,
+     "t2": 7793,
+     "got1": false,
+     "pts": -32.42
+    },
+    {
+     "when": "2026-10-23T14:00",
+     "level": 7676,
+     "entry": 7691.25,
+     "stop": 7646.76,
+     "t1": 7712.25,
+     "t2": 7739.25,
+     "got1": true,
+     "pts": 27.75
+    },
+    {
+     "when": "2026-10-29T00:00",
+     "level": 7752.25,
+     "entry": 7759.5,
+     "stop": 7740.24,
+     "t1": 7770.75,
+     "t2": 7782,
+     "got1": false,
+     "pts": -19.26
+    },
+    {
+     "when": "2026-10-29T05:00",
+     "level": 7751.5,
+     "entry": 7763.25,
+     "stop": 7738.17,
+     "t1": 7772.75,
+     "t2": 7782,
+     "got1": false,
+     "pts": -25.08
+    },
+    {
+     "when": "2026-10-29T23:00",
+     "level": 7702.75,
+     "entry": 7706.25,
+     "stop": 7691.59,
+     "t1": 7731,
+     "t2": 7742.5,
+     "got1": false,
+     "pts": -14.66
+    },
+    {
+     "when": "2026-11-04T05:00",
+     "level": 7546,
+     "entry": 7568,
+     "stop": 7487.21,
+     "t1": 7633.5,
+     "t2": 7693.75,
+     "got1": true,
+     "pts": 80.56
+    },
+    {
+     "when": "2026-11-12T14:00",
+     "level": 7600.5,
+     "entry": 7620.5,
+     "stop": 7570.23,
+     "t1": 7633.5,
+     "t2": 7671.5,
+     "got1": true,
+     "pts": 22.5
+    },
+    {
+     "when": "2026-11-17T23:00",
+     "level": 7385.5,
+     "entry": 7412.75,
+     "stop": 7304.58,
+     "t1": 7452.5,
+     "t2": 7596.75,
+     "got1": false,
+     "pts": -108.17
+    },
+    {
+     "when": "2026-11-25T08:00",
+     "level": 7144.75,
+     "entry": 7155.25,
+     "stop": 7117.16,
+     "t1": 7216.75,
+     "t2": 7240.75,
+     "got1": false,
+     "pts": -38.09
+    }
+   ]
+  }
+ ]
+}
