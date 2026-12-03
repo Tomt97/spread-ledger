@@ -3,6 +3,7 @@
 // on another site, so this copies the useful strikes into quotes.json on the "quotes" branch.
 // Tickers: the four indexes below, plus whatever the app has listed in the public "tickers" collection.
 import { readFileSync, writeFileSync } from "node:fs";
+import { getChain } from "./chain-source.mjs";
 
 const ALWAYS = ["SPX", "XSP", "RUT", "NDX"];
 const INDEXES = new Set(["SPX", "XSP", "RUT", "NDX", "VIX", "DJX", "OEX", "XEO", "MRUT", "XND"]);   // CBOE files these as _SPX etc.
@@ -40,9 +41,7 @@ for (const sym of symbols) {
   const maxDays = idx ? 70 : 270, band = idx ? 0.08 : 0.25;     // indexes have far more strikes; keep the file small
   let json;
   try {
-    const res = await fetch(`https://cdn.cboe.com/api/global/delayed_quotes/options/${idx ? "_" : ""}${sym}.json`, { headers: { "User-Agent": "Mozilla/5.0 (spread-ledger quotes)" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    json = await res.json();
+    json = await getChain(sym, { maxDays, cboeHeaders: { "User-Agent": "Mozilla/5.0 (spread-ledger quotes)" } });
   } catch (e) { console.error(`${sym}: ${e.message}`); continue; }
   const d = json?.data, px = +d?.current_price;
   if (!d || !isFinite(px)) { console.error(`${sym}: no data`); continue; }

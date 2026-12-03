@@ -2,6 +2,7 @@
 // support/resistance levels and 1DTE/2DTE SPX ranges. Runs in GitHub Actions next to update-quotes.mjs.
 // Sources (free, no key): Yahoo Finance charts (ES=F, ^GSPC, ^VIX, ^VIX1D, ^VIX9D) and CBOE's delayed SPX options.
 // Everything here is a study aid built from delayed data, not a forecast anyone can rely on.
+import { getChain } from "./chain-source.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { buildRows, fitScale, fitPlain, walkForward, score, EVENT_KEYS, withSkew } from "./vol-model.mjs";
 
@@ -96,7 +97,7 @@ const spot = esLast.c - basisNow;            // SPX equivalent now (ES trades ne
 
 /* ---------- SPX options: GEX and implied moves ---------- */
 let chain = null;
-try { const res = await fetch("https://cdn.cboe.com/api/global/delayed_quotes/options/_SPX.json", UA); if (res.ok) chain = await res.json(); else console.error(`SPX chain HTTP ${res.status}`); }
+try { chain = await getChain("SPX", { maxDays: 60, cboeHeaders: UA.headers }); }
 catch (e) { console.error(`SPX chain: ${e.message}`); }
 // Right after the open the delayed feed has every bid, ask and gamma at 0 (its 15-minute delay still sits before 9:30).
 // Building from that gave no ranges and no GEX, so this run stops and the previous market.json and predictions.json stay.

@@ -116,8 +116,10 @@ with Firebase Auth + Firestore (`firestore.rules`, published by the owner in the
 - Since Nov 20, 2026 CBOE's delayed-quote feed (cdn.cboe.com, behind Cloudflare) refuses requests from GitHub Actions (403)
   unless they pose as cboe.com's own pages. Don't spoof headers to get around it (deliberate block). Without the chain:
   quotes.json stops updating (no P&L now), and there are no spreads, GEX or straddles; the 1DTE/2DTE ranges still run, with
-  their dates from the calendar (`calendarExps`: next two weekdays, skipping NYSE holidays). A replacement needs a source
-  the owner is entitled to (e.g. their broker's API with their own keys), set up by the owner.
+  their dates from the calendar (`calendarExps`: next two weekdays, skipping NYSE holidays). Replacement (Dec 2026):
+  `chain-source.mjs` `getChain(sym, {maxDays})` reads Tradier when the repo secret TRADIER_TOKEN is set (variable
+  TRADIER_SANDBOX=1 for a free sandbox token: 15-min delayed, no greeks, so IV/delta/gamma come from Black-Scholes on the
+  mid) and returns CBOE's JSON shape, so update-quotes/update-market are unchanged. No token: CBOE as before.
 - Started hourly by the owner's cron-job.org job (workflow_dispatch); GitHub's own schedule is only a backup (it runs ~2×/day).
 - This session's proxy blocks CBOE/Yahoo and Actions logs. Research runs go through `.github/workflows/research.yml`
   (workflow_dispatch only: `gh workflow run research.yml`), which force-pushes results to the `research` branch (result

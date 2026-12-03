@@ -49,6 +49,8 @@ jobs:
         run: node .github/scripts/update-quotes.mjs
         env:
           FORCE: ${{ inputs.force == true && 'true' || 'false' }}
+          TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
+          TRADIER_SANDBOX: ${{ vars.TRADIER_SANDBOX }}
       - name: Update the economic event calendar
         continue-on-error: true
         run: node .github/scripts/update-events.mjs
@@ -59,6 +61,8 @@ jobs:
         run: node .github/scripts/update-market.mjs
         env:
           PRED_FILE: prev/predictions.json
+          TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
+          TRADIER_SANDBOX: ${{ vars.TRADIER_SANDBOX }}
       - name: Publish to the quotes branch
         run: |
           # One commit, replaced each time, so the repository history doesn't grow. Files not rebuilt this run are kept.
