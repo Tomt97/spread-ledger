@@ -281,7 +281,15 @@ const models = [fitModel(1), fitModel(2)];
 
 /* ---------- ranges for the next two expirations after today ---------- */
 // Before the 9:30 am open, today's session is still ahead: keep predicting it (its 1DTE locks at this open).
-const future = expirations.filter(e => e.exp > nyNow.date || (e.exp === nyNow.date && nyNow.mins < 9 * 60 + 30));
+// Without the CBOE chain (it has refused GitHub's requests since Nov 20, 2026) there are no listed expirations, but the
+// ranges only need the next two sessions: SPXW expires every weekday, so use the calendar, skipping NYSE holidays.
+const calendarExps = () => { const out = [], hol = new Set(EV.filter(e => e.type === "HOLIDAY").map(e => e.d));
+  const d = new Date(nyNow.date + "T12:00:00Z"); if (nyNow.mins >= 9 * 60 + 30) d.setUTCDate(d.getUTCDate() + 1);
+  while (out.length < 2){ const iso = d.toISOString().slice(0, 10), w = d.getUTCDay(); if (w >= 1 && w <= 5 && !hol.has(iso)) out.push({ exp: iso, straddle: null, iv: null, fromCalendar: true }); d.setUTCDate(d.getUTCDate() + 1); }
+  return out; };
+const listed = expirations.filter(e => e.exp > nyNow.date || (e.exp === nyNow.date && nyNow.mins < 9 * 60 + 30));
+const future = listed.length >= 2 ? listed : calendarExps();
+if (!listed.length) console.error("No SPX option chain: 1DTE/2DTE dates taken from the calendar; spreads, GEX and straddles are unavailable.");
 const atrDaily = (() => { const b = spxD.slice(-15); let s = 0; for (let i = 1; i < b.length; i++) s += Math.max(b[i].h - b[i].l, Math.abs(b[i].h - b[i - 1].c), Math.abs(b[i].l - b[i - 1].c)); return r2(s / (b.length - 1)); })();
 /* ---------- the range model (vol-model.mjs), checked walk-forward in backtest-model.mjs ----------
    Unit: the move the options market priced when the prediction locks (before the 9:30 open, so the previous close of

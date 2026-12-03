@@ -287,7 +287,7 @@
       <div class="big">${px(r.center)}</div>
       <div class="row"><span>Likely (68%)</span><span>${px(r.r68[0])} – ${px(r.r68[1])}</span></div>
       <div class="row"><span>Wide (${OB(r).p}%)</span><span>${px(OB(r).b[0])} – ${px(OB(r).b[1])}</span></div>
-      <div class="row muted"><span>ATM straddle ${r.straddle.toFixed(2)} · IV ${r.atmIv.toFixed(1)}%</span><span>${r.magnet != null ? `gamma magnet ${px0(r.magnet)}` : ""}</span></div>
+      <div class="row muted"><span>${r.straddle != null ? `ATM straddle ${r.straddle.toFixed(2)} · IV ${r.atmIv.toFixed(1)}%` : "Option chain unavailable: no straddle, spreads or GEX"}</span><span>${r.magnet != null ? `gamma magnet ${px0(r.magnet)}` : ""}</span></div>
       ${r.reach84 ? `<div class="row"><span>All day (84% each)</span><span>high under ${px0(r.reach84[1])} · low above ${px0(r.reach84[0])}</span></div>` : ""}
       <div class="ol-note">${modelNote(r)} Typical miss of a last-price guess: ${m ? m.baseline.toFixed(0) : "—"} pts.</div>
       <div class="ol-note">${esc(scored + tuned)}</div></div>`;
