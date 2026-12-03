@@ -19,6 +19,9 @@ jobs:
         run: |
           mkdir prev
           git fetch -q --depth=1 origin quotes && git --work-tree=prev checkout FETCH_HEAD -- events.json || true
+      - name: CBOE feed check
+        continue-on-error: true
+        run: node .github/scripts/cboe-probe.mjs > cboe.txt 2>&1; tail -c 3000 cboe.txt
       - name: Range model check
         continue-on-error: true
         run: node .github/scripts/backtest-model.mjs > model.txt 2>&1; tail -c 1500 model.txt
