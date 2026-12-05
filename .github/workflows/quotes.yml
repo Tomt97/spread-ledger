@@ -63,6 +63,17 @@ jobs:
           PRED_FILE: prev/predictions.json
           TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
           TRADIER_SANDBOX: ${{ vars.TRADIER_SANDBOX }}
+      - name: Save today's closing prices
+        # The hourly run starts reliably; prices.yml's own GitHub schedule often runs late or not at all (Dec 4, 2026), which
+        # left expired trades unsettled. update-prices.mjs skips an unfinished day, so this only adds a close after 4 pm ET.
+        continue-on-error: true
+        run: |
+          node .github/scripts/update-prices.mjs
+          if git diff --quiet -- prices.json; then echo "No new closes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json && git commit -q -m "Update closing prices"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
       - name: Publish to the quotes branch
         run: |
           # One commit, replaced each time, so the repository history doesn't grow. Files not rebuilt this run are kept.

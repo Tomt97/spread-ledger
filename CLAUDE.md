@@ -120,6 +120,9 @@ with Firebase Auth + Firestore (`firestore.rules`, published by the owner in the
   `chain-source.mjs` `getChain(sym, {maxDays})` reads Tradier when the repo secret TRADIER_TOKEN is set (variable
   TRADIER_SANDBOX=1 for a free sandbox token: 15-min delayed, no greeks, so IV/delta/gamma come from Black-Scholes on the
   mid) and returns CBOE's JSON shape, so update-quotes/update-market are unchanged. No token: CBOE as before.
+- Closing prices (prices.json on main, used to settle expired trades): `update-prices.mjs` also runs in every hourly
+  quotes.yml run ("Save today's closing prices"), because prices.yml's GitHub schedule can skip a day (Dec 4, 2026), and the
+  after-4:15 quote fallback depends on CBOE quotes, which are blocked.
 - Started hourly by the owner's cron-job.org job (workflow_dispatch); GitHub's own schedule is only a backup (it runs ~2×/day).
 - This session's proxy blocks CBOE/Yahoo and Actions logs. Research runs go through `.github/workflows/research.yml`
   (workflow_dispatch only: `gh workflow run research.yml`), which force-pushes results to the `research` branch (result
