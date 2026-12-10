@@ -6,7 +6,7 @@ const get = async u => { try { const r = await fetch(u, { headers: { "User-Agent
 const index = await get("https://developer.tastytrade.com/llms.txt");
 writeFileSync("docs-tasty/llms.txt", `status ${index.status}\n${index.text}`);
 const links = [...new Set((index.text.match(/https?:\/\/developer\.tastytrade\.com[^\s)\]"']+/g) || []))]
-  .filter(u => /oauth|auth|market-data|option-chain|instrument|quote|streamer|rate|api-overview|getting-started/i.test(u)).slice(0, 25);
+  .filter(u => /option-chains\/|getMarketDataByType|openapi\/market-data\.json|docs\/sandbox|docs\/faq|openapi\/instruments/i.test(u)).slice(0, 25);
 for (const [i, u] of links.entries()){
   const p = await get(u), text = p.text.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n");
   writeFileSync(`docs-tasty/${String(i).padStart(2, "0")}-${u.replace(/^https?:\/\/[^/]+\//, "").replace(/[^a-z0-9]+/gi, "_").slice(0, 60)}.txt`, `${u}\nstatus ${p.status}\n${text.slice(0, 60000)}`);
