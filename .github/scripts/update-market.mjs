@@ -97,8 +97,10 @@ const spot = esLast.c - basisNow;            // SPX equivalent now (ES trades ne
 
 /* ---------- SPX options: GEX and implied moves ---------- */
 let chain = null;
-try { chain = await getChain("SPX", { maxDays: 60, cboeHeaders: UA.headers }); }
-catch (e) { console.error(`SPX chain: ${e.message}`); }
+// where the option chain came from, or why it's missing, so the app can say it (Actions logs aren't readable from here)
+let chainStatus = { source: process.env.TRADIER_TOKEN ? "tradier" : "cboe", ok: false, error: null };
+try { chain = await getChain("SPX", { maxDays: 60, cboeHeaders: UA.headers }); chainStatus.ok = !!chain?.data?.options?.length; }
+catch (e) { console.error(`SPX chain: ${e.message}`); chainStatus.error = e.message; }
 // Right after the open the delayed feed has every bid, ask and gamma at 0 (its 15-minute delay still sits before 9:30).
 // Building from that gave no ranges and no GEX, so this run stops and the previous market.json and predictions.json stay.
 { const os = chain?.data?.options || [];
@@ -706,7 +708,7 @@ const out = {
   bars: { "15m": pack(lastSession(12)(a15)), "1h": pack(a60.filter(b => b.t > since(75))), "2h": pack(a2h.filter(b => b.t > since(150))),
           "4h": pack(a4h.filter(b => b.t > since(300))), "1d": pack(aD.filter(b => b.t > since(730))) },
   spxDaily: spxD.slice(-260).map(b => [ny(b.t).date, r2(b.o), r2(b.h), r2(b.l), r2(b.c)]),
-  atr14: atrDaily, gex, expirations: expirations.slice(0, 6).map(({ T, ...e }) => e), ranges, calibration: { oneDay: cal1, twoDay: cal2 }, modelCheck,
+  chain: chainStatus, atr14: atrDaily, gex, expirations: expirations.slice(0, 6).map(({ T, ...e }) => e), ranges, calibration: { oneDay: cal1, twoDay: cal2 }, modelCheck,
   predictions: { models, recent: records.slice(-60), rod: rod.slice(-60), rodStats, tradeStats },
   restOfDay, rodCal: Object.fromEntries(Object.entries(rodCal).map(([h, c]) => [h, { k68: r2(c.k68), k84: r2(c.k84), n: c.n, abs: c.abs }])), dist: DIST,
   events: { upcoming: EV.filter(e => e.d > nyNow.date || (e.d === nyNow.date && nyNow.mins < 16 * 60)).slice(0, 40),
