@@ -1,0 +1,464 @@
+{
+ "made": "2026-12-10T04:41:52.471Z",
+ "partA": {
+  "rows": 2957,
+  "from": "2015-03-10",
+  "to": "2026-12-09",
+  "univariate": [
+   {
+    "f": "vixOvernight",
+    "corr": -0.16,
+    "t": -8.7,
+    "firstHalf": -0.262,
+    "secondHalf": -0.05
+   },
+   {
+    "f": "gap",
+    "corr": 0.155,
+    "t": 8.4,
+    "firstHalf": 0.205,
+    "secondHalf": 0.112
+   },
+   {
+    "f": "n225Today",
+    "corr": 0.067,
+    "t": 3.7,
+    "firstHalf": 0.117,
+    "secondHalf": 0.02
+   },
+   {
+    "f": "opex",
+    "corr": -0.045,
+    "t": -2.5,
+    "firstHalf": -0.044,
+    "secondHalf": -0.046
+   },
+   {
+    "f": "prevOC",
+    "corr": -0.029,
+    "t": -1.6,
+    "firstHalf": -0.046,
+    "secondHalf": -0.01
+   },
+   {
+    "f": "tnxChg",
+    "corr": -0.03,
+    "t": -1.6,
+    "firstHalf": -0.057,
+    "secondHalf": -0.011
+   },
+   {
+    "f": "mon",
+    "corr": 0.028,
+    "t": 1.5,
+    "firstHalf": -0.004,
+    "secondHalf": 0.061
+   },
+   {
+    "f": "tomStart",
+    "corr": 0.028,
+    "t": 1.5,
+    "firstHalf": 0.009,
+    "secondHalf": 0.046
+   },
+   {
+    "f": "btcRet",
+    "corr": 0.021,
+    "t": 1.2,
+    "firstHalf": 0.038,
+    "secondHalf": -0.005
+   },
+   {
+    "f": "fomc",
+    "corr": -0.022,
+    "t": -1.2,
+    "firstHalf": 0,
+    "secondHalf": -0.032
+   },
+   {
+    "f": "skewChg",
+    "corr": 0.021,
+    "t": 1.1,
+    "firstHalf": -0.011,
+    "secondHalf": 0.059
+   },
+   {
+    "f": "tomEnd",
+    "corr": -0.019,
+    "t": -1.1,
+    "firstHalf": -0.034,
+    "secondHalf": -0.005
+   },
+   {
+    "f": "prevCC",
+    "corr": -0.019,
+    "t": -1,
+    "firstHalf": -0.048,
+    "secondHalf": 0.009
+   },
+   {
+    "f": "nfp",
+    "corr": 0.019,
+    "t": 1,
+    "firstHalf": 0.059,
+    "secondHalf": -0.021
+   },
+   {
+    "f": "ndxRel",
+    "corr": 0.017,
+    "t": 0.9,
+    "firstHalf": -0.006,
+    "secondHalf": 0.039
+   },
+   {
+    "f": "dxyRet",
+    "corr": -0.017,
+    "t": -0.9,
+    "firstHalf": -0.031,
+    "secondHalf": 0
+   },
+   {
+    "f": "dSMA50",
+    "corr": -0.014,
+    "t": -0.8,
+    "firstHalf": -0.01,
+    "secondHalf": -0.018
+   },
+   {
+    "f": "vixLvl",
+    "corr": 0.015,
+    "t": 0.8,
+    "firstHalf": 0.008,
+    "secondHalf": 0.026
+   },
+   {
+    "f": "hygRet",
+    "corr": 0.015,
+    "t": 0.8,
+    "firstHalf": 0.019,
+    "secondHalf": 0.01
+   },
+   {
+    "f": "daxPrev",
+    "corr": -0.013,
+    "t": -0.7,
+    "firstHalf": -0.014,
+    "secondHalf": -0.011
+   },
+   {
+    "f": "oilRet",
+    "corr": 0.012,
+    "t": 0.7,
+    "firstHalf": -0.011,
+    "secondHalf": 0.04
+   },
+   {
+    "f": "goldRet",
+    "corr": 0.012,
+    "t": 0.6,
+    "firstHalf": 0.028,
+    "secondHalf": -0.002
+   },
+   {
+    "f": "rsi14",
+    "corr": -0.009,
+    "t": -0.5,
+    "firstHalf": -0.016,
+    "secondHalf": -0.002
+   },
+   {
+    "f": "vixChgPrev",
+    "corr": 0.01,
+    "t": 0.5,
+    "firstHalf": 0.01,
+    "secondHalf": 0.009
+   },
+   {
+    "f": "rutRel",
+    "corr": 0.006,
+    "t": 0.4,
+    "firstHalf": 0.006,
+    "secondHalf": 0.007
+   },
+   {
+    "f": "closeLoc",
+    "corr": -0.005,
+    "t": -0.3,
+    "firstHalf": -0.012,
+    "secondHalf": 0.001
+   },
+   {
+    "f": "r5",
+    "corr": -0.006,
+    "t": -0.3,
+    "firstHalf": -0.014,
+    "secondHalf": 0.001
+   },
+   {
+    "f": "dSMA20",
+    "corr": -0.006,
+    "t": -0.3,
+    "firstHalf": -0.018,
+    "secondHalf": 0.006
+   },
+   {
+    "f": "r20",
+    "corr": 0.004,
+    "t": 0.2,
+    "firstHalf": -0.006,
+    "secondHalf": 0.014
+   },
+   {
+    "f": "vixTerm",
+    "corr": 0.004,
+    "t": 0.2,
+    "firstHalf": -0.007,
+    "secondHalf": 0.015
+   },
+   {
+    "f": "fri",
+    "corr": 0.003,
+    "t": 0.2,
+    "firstHalf": -0.002,
+    "secondHalf": 0.008
+   },
+   {
+    "f": "cpi",
+    "corr": 0.001,
+    "t": 0.1,
+    "firstHalf": 0.012,
+    "secondHalf": -0.01
+   }
+  ],
+  "ridgeAll": [
+   {
+    "lambda": 30,
+    "days": 2207,
+    "maeNoChange": 27.35,
+    "maeModel": 27.45,
+    "gainPts": -0.1,
+    "dmT": -0.4,
+    "directionHit": 54.6,
+    "avgShiftPts": 7.9,
+    "lastYear": {
+     "maeNoChange": 36.72,
+     "maeModel": 38.31
+    }
+   },
+   {
+    "lambda": 300,
+    "days": 2207,
+    "maeNoChange": 27.35,
+    "maeModel": 27.27,
+    "gainPts": 0.08,
+    "dmT": 0.38,
+    "directionHit": 55.5,
+    "avgShiftPts": 7,
+    "lastYear": {
+     "maeNoChange": 36.72,
+     "maeModel": 38.04
+    }
+   },
+   {
+    "lambda": 3000,
+    "days": 2207,
+    "maeNoChange": 27.35,
+    "maeModel": 27.08,
+    "gainPts": 0.27,
+    "dmT": 2.19,
+    "directionHit": 56.3,
+    "avgShiftPts": 3.8,
+    "lastYear": {
+     "maeNoChange": 36.72,
+     "maeModel": 37.13
+    }
+   }
+  ],
+  "ridgeTop6": [
+   {
+    "lambda": 30,
+    "days": 2207,
+    "maeNoChange": 27.35,
+    "maeModel": 27.22,
+    "gainPts": 0.14,
+    "dmT": 0.6,
+    "directionHit": 55.5,
+    "avgShiftPts": 7.1,
+    "lastYear": {
+     "maeNoChange": 36.72,
+     "maeModel": 37.83
+    }
+   },
+   {
+    "lambda": 300,
+    "days": 2207,
+    "maeNoChange": 27.35,
+    "maeModel": 27.14,
+    "gainPts": 0.22,
+    "dmT": 1.04,
+    "directionHit": 55.6,
+    "avgShiftPts": 6.6,
+    "lastYear": {
+     "maeNoChange": 36.72,
+     "maeModel": 37.69
+    }
+   },
+   {
+    "lambda": 3000,
+    "days": 2207,
+    "maeNoChange": 27.35,
+    "maeModel": 27.04,
+    "gainPts": 0.31,
+    "dmT": 2.56,
+    "directionHit": 56,
+    "avgShiftPts": 3.7,
+    "lastYear": {
+     "maeNoChange": 36.72,
+     "maeModel": 36.96
+    }
+   }
+  ],
+  "typicalMovePts": {
+   "median": 28.5,
+   "mean": 36.7
+  }
+ },
+ "partB": {
+  "10:00": {
+   "days": 466,
+   "maeNoChange": 32.6,
+   "maeMomentum": 32.7,
+   "within10": 21,
+   "within20": 44,
+   "beta": 0.216
+  },
+  "11:00": {
+   "days": 466,
+   "maeNoChange": 27.2,
+   "maeMomentum": 27.3,
+   "within10": 30,
+   "within20": 53,
+   "beta": 0.053
+  },
+  "12:00": {
+   "days": 466,
+   "maeNoChange": 23.1,
+   "maeMomentum": 23.4,
+   "within10": 37,
+   "within20": 62,
+   "beta": 0.058
+  },
+  "13:00": {
+   "days": 466,
+   "maeNoChange": 19.1,
+   "maeMomentum": 19.5,
+   "within10": 44,
+   "within20": 69,
+   "beta": 0.057
+  },
+  "14:00": {
+   "days": 466,
+   "maeNoChange": 15.2,
+   "maeMomentum": 15.4,
+   "within10": 50,
+   "within20": 76,
+   "beta": 0.047
+  },
+  "15:00": {
+   "days": 466,
+   "maeNoChange": 12.5,
+   "maeMomentum": 12.9,
+   "within10": 57,
+   "within20": 82,
+   "beta": 0.047
+  }
+ },
+ "partC": {
+  "10:00": {
+   "days": 466,
+   "cov68": 70.8,
+   "cov84": 84.3,
+   "width68": 72.7,
+   "width84": 105.3,
+   "k68": 0.448,
+   "k84": 0.642
+  },
+  "11:00": {
+   "days": 466,
+   "cov68": 68.9,
+   "cov84": 84.3,
+   "width68": 61.3,
+   "width84": 87.1,
+   "k68": 0.405,
+   "k84": 0.579
+  },
+  "12:00": {
+   "days": 466,
+   "cov68": 67.4,
+   "cov84": 84.3,
+   "width68": 50.6,
+   "width84": 75.7,
+   "k68": 0.39,
+   "k84": 0.562
+  },
+  "13:00": {
+   "days": 466,
+   "cov68": 71.7,
+   "cov84": 84.8,
+   "width68": 42.4,
+   "width84": 67.3,
+   "k68": 0.359,
+   "k84": 0.565
+  },
+  "14:00": {
+   "days": 466,
+   "cov68": 71,
+   "cov84": 87.3,
+   "width68": 35.5,
+   "width84": 57.3,
+   "k68": 0.349,
+   "k84": 0.533
+  },
+  "15:00": {
+   "days": 466,
+   "cov68": 68.9,
+   "cov84": 85.8,
+   "width68": 27.2,
+   "width84": 45.2,
+   "k68": 0.384,
+   "k84": 0.609
+  }
+ },
+ "partD": {
+  "prior day high/low": {
+   "tested": 2490,
+   "held": 671,
+   "heldPct": 26.9
+  },
+  "prior day close": {
+   "tested": 1549,
+   "held": 387,
+   "heldPct": 25
+  },
+  "pivot": {
+   "tested": 1614,
+   "held": 483,
+   "heldPct": 29.9
+  },
+  "R1/S1": {
+   "tested": 2537,
+   "held": 708,
+   "heldPct": 27.9
+  },
+  "R2/S2": {
+   "tested": 1365,
+   "held": 390,
+   "heldPct": 28.6
+  },
+  "round numbers (baseline)": {
+   "tested": 7623,
+   "held": 1808,
+   "heldPct": 23.7
+  }
+ }
+}

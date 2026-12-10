@@ -1,0 +1,626 @@
+ES 15m 4553 bars, 60m 13657 bars
+[
+ {
+  "label": "15m k=4",
+  "bars": 4553,
+  "from": "2026-09-30",
+  "to": "2026-12-10",
+  "signals": {
+   "n": 147,
+   "t1Hit": 57.14,
+   "avgR": -0.02,
+   "avgPts": -0.71,
+   "winRate": 57.82,
+   "profitFactor": 0.9
+  },
+  "randomSameTrade": {
+   "n": 2940,
+   "t1Hit": 51.67,
+   "avgR": -0.09,
+   "avgPts": -1.36,
+   "winRate": 53.1,
+   "profitFactor": 0.82
+  },
+  "edgeRPerTrade": 0.08,
+  "tStat": 0.95,
+  "medianRiskPts": 14.76,
+  "regularHours": {
+   "n": 47,
+   "t1Hit": 65.96,
+   "avgR": 0.11,
+   "avgPts": 0.78,
+   "winRate": 68.09,
+   "profitFactor": 1.1
+  },
+  "overnight": {
+   "n": 100,
+   "t1Hit": 53,
+   "avgR": -0.08,
+   "avgPts": -1.41,
+   "winRate": 53,
+   "profitFactor": 0.78
+  },
+  "afterVolSpike": {
+   "n": 34,
+   "t1Hit": 55.88,
+   "avgR": 0.14,
+   "avgPts": -1.44,
+   "winRate": 58.82,
+   "profitFactor": 0.84
+  },
+  "calm": {
+   "n": 113,
+   "t1Hit": 57.52,
+   "avgR": -0.07,
+   "avgPts": -0.49,
+   "winRate": 57.52,
+   "profitFactor": 0.92
+  },
+  "firstHalf": {
+   "n": 73,
+   "t1Hit": 64.38,
+   "avgR": 0.1,
+   "avgPts": 1.9,
+   "winRate": 65.75,
+   "profitFactor": 1.46
+  },
+  "secondHalf": {
+   "n": 74,
+   "t1Hit": 50,
+   "avgR": -0.14,
+   "avgPts": -3.29,
+   "winRate": 50,
+   "profitFactor": 0.66
+  },
+  "deepFlush": {
+   "n": 48,
+   "t1Hit": 58.33,
+   "avgR": -0.03,
+   "avgPts": -1.9,
+   "winRate": 60.42,
+   "profitFactor": 0.81
+  },
+  "shallowFlush": {
+   "n": 99,
+   "t1Hit": 56.57,
+   "avgR": -0.01,
+   "avgPts": -0.14,
+   "winRate": 56.57,
+   "profitFactor": 0.98
+  }
+ },
+ {
+  "label": "15m k=8",
+  "bars": 4553,
+  "from": "2026-09-30",
+  "to": "2026-12-10",
+  "signals": {
+   "n": 85,
+   "t1Hit": 44.71,
+   "avgR": -0.18,
+   "avgPts": -3.4,
+   "winRate": 44.71,
+   "profitFactor": 0.66
+  },
+  "randomSameTrade": {
+   "n": 1700,
+   "t1Hit": 48.06,
+   "avgR": -0.05,
+   "avgPts": -0.65,
+   "winRate": 49.29,
+   "profitFactor": 0.93
+  },
+  "edgeRPerTrade": -0.13,
+  "tStat": -1.1,
+  "medianRiskPts": 17.11,
+  "regularHours": {
+   "n": 34,
+   "t1Hit": 50,
+   "avgR": -0.15,
+   "avgPts": -5.82,
+   "winRate": 50,
+   "profitFactor": 0.57
+  },
+  "overnight": {
+   "n": 51,
+   "t1Hit": 41.18,
+   "avgR": -0.2,
+   "avgPts": -1.79,
+   "winRate": 41.18,
+   "profitFactor": 0.77
+  },
+  "afterVolSpike": {
+   "n": 18,
+   "t1Hit": 55.56,
+   "avgR": 0.05,
+   "avgPts": 1.37,
+   "winRate": 55.56,
+   "profitFactor": 1.19
+  },
+  "calm": {
+   "n": 67,
+   "t1Hit": 41.79,
+   "avgR": -0.24,
+   "avgPts": -4.68,
+   "winRate": 41.79,
+   "profitFactor": 0.57
+  },
+  "firstHalf": {
+   "n": 42,
+   "t1Hit": 54.76,
+   "avgR": -0.03,
+   "avgPts": 0.55,
+   "winRate": 54.76,
+   "profitFactor": 1.1
+  },
+  "secondHalf": {
+   "n": 43,
+   "t1Hit": 34.88,
+   "avgR": -0.33,
+   "avgPts": -7.26,
+   "winRate": 34.88,
+   "profitFactor": 0.49
+  },
+  "deepFlush": {
+   "n": 29,
+   "t1Hit": 51.72,
+   "avgR": -0.21,
+   "avgPts": -7.31,
+   "winRate": 51.72,
+   "profitFactor": 0.5
+  },
+  "shallowFlush": {
+   "n": 56,
+   "t1Hit": 41.07,
+   "avgR": -0.16,
+   "avgPts": -1.38,
+   "winRate": 41.07,
+   "profitFactor": 0.82
+  }
+ },
+ {
+  "label": "15m k=8 STRICT (shelf + elevator down)",
+  "bars": 4553,
+  "from": "2026-09-30",
+  "to": "2026-12-10",
+  "signals": {
+   "n": 65,
+   "t1Hit": 44.62,
+   "avgR": -0.21,
+   "avgPts": -4.41,
+   "winRate": 44.62,
+   "profitFactor": 0.59
+  },
+  "randomSameTrade": {
+   "n": 1300,
+   "t1Hit": 47.31,
+   "avgR": -0.09,
+   "avgPts": -2.48,
+   "winRate": 49.31,
+   "profitFactor": 0.75
+  },
+  "edgeRPerTrade": -0.13,
+  "tStat": -0.98,
+  "medianRiskPts": 18.25,
+  "regularHours": {
+   "n": 31,
+   "t1Hit": 51.61,
+   "avgR": -0.11,
+   "avgPts": -4.9,
+   "winRate": 51.61,
+   "profitFactor": 0.62
+  },
+  "overnight": {
+   "n": 34,
+   "t1Hit": 38.24,
+   "avgR": -0.31,
+   "avgPts": -3.97,
+   "winRate": 38.24,
+   "profitFactor": 0.54
+  },
+  "afterVolSpike": {
+   "n": 10,
+   "t1Hit": 60,
+   "avgR": -0.18,
+   "avgPts": -0.72,
+   "winRate": 60,
+   "profitFactor": 0.89
+  },
+  "calm": {
+   "n": 55,
+   "t1Hit": 41.82,
+   "avgR": -0.22,
+   "avgPts": -5.09,
+   "winRate": 41.82,
+   "profitFactor": 0.55
+  },
+  "firstHalf": {
+   "n": 32,
+   "t1Hit": 53.13,
+   "avgR": -0.13,
+   "avgPts": -0.84,
+   "winRate": 53.13,
+   "profitFactor": 0.86
+  },
+  "secondHalf": {
+   "n": 33,
+   "t1Hit": 36.36,
+   "avgR": -0.29,
+   "avgPts": -7.88,
+   "winRate": 36.36,
+   "profitFactor": 0.48
+  },
+  "deepFlush": {
+   "n": 26,
+   "t1Hit": 46.15,
+   "avgR": -0.34,
+   "avgPts": -9.23,
+   "winRate": 46.15,
+   "profitFactor": 0.38
+  },
+  "shallowFlush": {
+   "n": 39,
+   "t1Hit": 43.59,
+   "avgR": -0.13,
+   "avgPts": -1.21,
+   "winRate": 43.59,
+   "profitFactor": 0.85
+  }
+ },
+ {
+  "label": "60m k=3",
+  "bars": 13657,
+  "from": "2024-07-19",
+  "to": "2026-12-10",
+  "signals": {
+   "n": 550,
+   "t1Hit": 58.18,
+   "avgR": -0.02,
+   "avgPts": 0.86,
+   "winRate": 60,
+   "profitFactor": 1.08
+  },
+  "randomSameTrade": {
+   "n": 11000,
+   "t1Hit": 57.13,
+   "avgR": -0.03,
+   "avgPts": -0.91,
+   "winRate": 59.37,
+   "profitFactor": 0.92
+  },
+  "edgeRPerTrade": 0,
+  "tStat": 0.06,
+  "medianRiskPts": 27.63,
+  "regularHours": {
+   "n": 232,
+   "t1Hit": 61.21,
+   "avgR": 0.01,
+   "avgPts": 1.76,
+   "winRate": 63.79,
+   "profitFactor": 1.16
+  },
+  "overnight": {
+   "n": 318,
+   "t1Hit": 55.97,
+   "avgR": -0.05,
+   "avgPts": 0.21,
+   "winRate": 57.23,
+   "profitFactor": 1.02
+  },
+  "afterVolSpike": {
+   "n": 111,
+   "t1Hit": 54.95,
+   "avgR": 0.02,
+   "avgPts": 3.98,
+   "winRate": 56.76,
+   "profitFactor": 1.26
+  },
+  "calm": {
+   "n": 439,
+   "t1Hit": 59,
+   "avgR": -0.04,
+   "avgPts": 0.07,
+   "winRate": 60.82,
+   "profitFactor": 1.01
+  },
+  "firstHalf": {
+   "n": 275,
+   "t1Hit": 56.36,
+   "avgR": -0.07,
+   "avgPts": -0.85,
+   "winRate": 58.91,
+   "profitFactor": 0.92
+  },
+  "secondHalf": {
+   "n": 275,
+   "t1Hit": 60,
+   "avgR": 0.02,
+   "avgPts": 2.57,
+   "winRate": 61.09,
+   "profitFactor": 1.23
+  },
+  "deepFlush": {
+   "n": 203,
+   "t1Hit": 65.52,
+   "avgR": 0.05,
+   "avgPts": 3.76,
+   "winRate": 69.95,
+   "profitFactor": 1.36
+  },
+  "shallowFlush": {
+   "n": 347,
+   "t1Hit": 53.89,
+   "avgR": -0.07,
+   "avgPts": -0.83,
+   "winRate": 54.18,
+   "profitFactor": 0.92
+  }
+ },
+ {
+  "label": "60m k=6",
+  "bars": 13657,
+  "from": "2024-07-19",
+  "to": "2026-12-10",
+  "signals": {
+   "n": 309,
+   "t1Hit": 55.99,
+   "avgR": 0,
+   "avgPts": 0.65,
+   "winRate": 56.96,
+   "profitFactor": 1.05
+  },
+  "randomSameTrade": {
+   "n": 6180,
+   "t1Hit": 53.2,
+   "avgR": 0,
+   "avgPts": 0.13,
+   "winRate": 56.72,
+   "profitFactor": 1.01
+  },
+  "edgeRPerTrade": -0.01,
+  "tStat": -0.11,
+  "medianRiskPts": 29.81,
+  "regularHours": {
+   "n": 131,
+   "t1Hit": 55.73,
+   "avgR": -0.08,
+   "avgPts": -1.97,
+   "winRate": 55.73,
+   "profitFactor": 0.87
+  },
+  "overnight": {
+   "n": 178,
+   "t1Hit": 56.18,
+   "avgR": 0.05,
+   "avgPts": 2.58,
+   "winRate": 57.87,
+   "profitFactor": 1.24
+  },
+  "afterVolSpike": {
+   "n": 62,
+   "t1Hit": 56.45,
+   "avgR": 0.18,
+   "avgPts": 6.35,
+   "winRate": 56.45,
+   "profitFactor": 1.38
+  },
+  "calm": {
+   "n": 247,
+   "t1Hit": 55.87,
+   "avgR": -0.05,
+   "avgPts": -0.78,
+   "winRate": 57.09,
+   "profitFactor": 0.93
+  },
+  "firstHalf": {
+   "n": 154,
+   "t1Hit": 53.25,
+   "avgR": -0.07,
+   "avgPts": -1.9,
+   "winRate": 54.55,
+   "profitFactor": 0.86
+  },
+  "secondHalf": {
+   "n": 155,
+   "t1Hit": 58.71,
+   "avgR": 0.06,
+   "avgPts": 3.18,
+   "winRate": 59.35,
+   "profitFactor": 1.26
+  },
+  "deepFlush": {
+   "n": 117,
+   "t1Hit": 61.54,
+   "avgR": -0.01,
+   "avgPts": 0.67,
+   "winRate": 62.39,
+   "profitFactor": 1.05
+  },
+  "shallowFlush": {
+   "n": 192,
+   "t1Hit": 52.6,
+   "avgR": 0,
+   "avgPts": 0.63,
+   "winRate": 53.65,
+   "profitFactor": 1.05
+  }
+ },
+ {
+  "label": "60m k=3 STRICT (shelf + elevator down)",
+  "bars": 13657,
+  "from": "2024-07-19",
+  "to": "2026-12-10",
+  "signals": {
+   "n": 331,
+   "t1Hit": 61.03,
+   "avgR": -0.01,
+   "avgPts": 0.49,
+   "winRate": 62.54,
+   "profitFactor": 1.04
+  },
+  "randomSameTrade": {
+   "n": 6620,
+   "t1Hit": 59.92,
+   "avgR": -0.02,
+   "avgPts": -0.63,
+   "winRate": 61.72,
+   "profitFactor": 0.94
+  },
+  "edgeRPerTrade": 0.01,
+  "tStat": 0.19,
+  "medianRiskPts": 29.62,
+  "regularHours": {
+   "n": 155,
+   "t1Hit": 58.71,
+   "avgR": -0.05,
+   "avgPts": -0.33,
+   "winRate": 60.65,
+   "profitFactor": 0.97
+  },
+  "overnight": {
+   "n": 176,
+   "t1Hit": 63.07,
+   "avgR": 0.03,
+   "avgPts": 1.22,
+   "winRate": 64.2,
+   "profitFactor": 1.12
+  },
+  "afterVolSpike": {
+   "n": 69,
+   "t1Hit": 57.97,
+   "avgR": 0.05,
+   "avgPts": 4.82,
+   "winRate": 59.42,
+   "profitFactor": 1.32
+  },
+  "calm": {
+   "n": 262,
+   "t1Hit": 61.83,
+   "avgR": -0.03,
+   "avgPts": -0.65,
+   "winRate": 63.36,
+   "profitFactor": 0.94
+  },
+  "firstHalf": {
+   "n": 165,
+   "t1Hit": 60,
+   "avgR": -0.04,
+   "avgPts": -0.36,
+   "winRate": 62.42,
+   "profitFactor": 0.97
+  },
+  "secondHalf": {
+   "n": 166,
+   "t1Hit": 62.05,
+   "avgR": 0.02,
+   "avgPts": 1.35,
+   "winRate": 62.65,
+   "profitFactor": 1.12
+  },
+  "deepFlush": {
+   "n": 137,
+   "t1Hit": 59.85,
+   "avgR": -0.08,
+   "avgPts": -1.79,
+   "winRate": 62.77,
+   "profitFactor": 0.87
+  },
+  "shallowFlush": {
+   "n": 194,
+   "t1Hit": 61.86,
+   "avgR": 0.04,
+   "avgPts": 2.1,
+   "winRate": 62.37,
+   "profitFactor": 1.22
+  }
+ },
+ {
+  "label": "60m k=6 STRICT (shelf + elevator down)",
+  "bars": 13657,
+  "from": "2024-07-19",
+  "to": "2026-12-10",
+  "signals": {
+   "n": 203,
+   "t1Hit": 60.1,
+   "avgR": 0.04,
+   "avgPts": 0.69,
+   "winRate": 61.08,
+   "profitFactor": 1.06
+  },
+  "randomSameTrade": {
+   "n": 4060,
+   "t1Hit": 54.38,
+   "avgR": -0.02,
+   "avgPts": -0.42,
+   "winRate": 56.8,
+   "profitFactor": 0.97
+  },
+  "edgeRPerTrade": 0.07,
+  "tStat": 1.01,
+  "medianRiskPts": 29.82,
+  "regularHours": {
+   "n": 90,
+   "t1Hit": 60,
+   "avgR": 0,
+   "avgPts": -0.78,
+   "winRate": 60,
+   "profitFactor": 0.95
+  },
+  "overnight": {
+   "n": 113,
+   "t1Hit": 60.18,
+   "avgR": 0.08,
+   "avgPts": 1.86,
+   "winRate": 61.95,
+   "profitFactor": 1.17
+  },
+  "afterVolSpike": {
+   "n": 46,
+   "t1Hit": 56.52,
+   "avgR": 0.04,
+   "avgPts": 0.72,
+   "winRate": 56.52,
+   "profitFactor": 1.04
+  },
+  "calm": {
+   "n": 157,
+   "t1Hit": 61.15,
+   "avgR": 0.05,
+   "avgPts": 0.68,
+   "winRate": 62.42,
+   "profitFactor": 1.06
+  },
+  "firstHalf": {
+   "n": 101,
+   "t1Hit": 58.42,
+   "avgR": 0,
+   "avgPts": -0.44,
+   "winRate": 59.41,
+   "profitFactor": 0.97
+  },
+  "secondHalf": {
+   "n": 102,
+   "t1Hit": 61.76,
+   "avgR": 0.09,
+   "avgPts": 1.81,
+   "winRate": 62.75,
+   "profitFactor": 1.15
+  },
+  "deepFlush": {
+   "n": 82,
+   "t1Hit": 59.76,
+   "avgR": -0.04,
+   "avgPts": -3.17,
+   "winRate": 60.98,
+   "profitFactor": 0.81
+  },
+  "shallowFlush": {
+   "n": 121,
+   "t1Hit": 60.33,
+   "avgR": 0.1,
+   "avgPts": 3.31,
+   "winRate": 61.16,
+   "profitFactor": 1.34
+  }
+ }
+]

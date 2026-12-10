@@ -1,0 +1,243 @@
+status 200
+# tastytrade Open API Documentation
+
+> Agent-first docs for the tastytrade Open API. Every page is available as Markdown (append `.md` or send `Accept: text/markdown`).
+
+## Getting Started
+- [Home](https://developer.tastytrade.com/index.md): Landing page.
+
+## Get started
+- [Quickstart](https://developer.tastytrade.com/docs/get-started.md): Zero to your first call: credentials, a 15-minute token, list accounts, and a safe sandbox order.
+- [Agent Quickstart](https://developer.tastytrade.com/docs/agent-quickstart.md): End-to-end agent walkthrough: discover, auth, quote, dry-run, order, confirm — safely.
+- [AI prompt for a personal app](https://developer.tastytrade.com/docs/agent-quickstart/ai-prompt.md): A copyable prompt for an AI coding assistant to build a small read-only personal app: OAuth2 refresh tokens, accounts, balances, positions and transaction history.
+- [Sandbox](https://developer.tastytrade.com/docs/sandbox.md): Base URLs, how simulated fills are decided, what the sandbox cannot do, and how to get an account.
+- [Release Notes](https://developer.tastytrade.com/docs/release-notes.md): Notable API changes, newest first, such as decommissioned endpoints, pagination changes and cryptocurrency availability.
+
+## Authentication
+- [OAuth2 authentication](https://developer.tastytrade.com/docs/authentication/oauth2.md): Register an app, exchange a refresh token for a 15-minute access token, and send Bearer + User-Agent.
+
+## Concepts
+- [Accounts & Customers](https://developer.tastytrade.com/docs/concepts/accounts-and-customers.md): The customer to accounts model, authority levels, and the me shortcut.
+- [Instruments & Symbology](https://developer.tastytrade.com/docs/concepts/instruments-and-symbology.md): Equities, options (OCC), futures, future options, and crypto symbology.
+- [Dates & Times](https://developer.tastytrade.com/docs/concepts/dates-and-times.md): Date and timestamp formats, date versus date-time query parameters, and parsing offsets.
+- [Orders & Order Types](https://developer.tastytrade.com/docs/concepts/orders-and-order-types.md): Order/leg structure, order types, time-in-force, and complex orders (OTO/OCO/OTOCO).
+- [Order Lifecycle](https://developer.tastytrade.com/docs/concepts/order-lifecycle.md): Order status from submission through working to terminal, and partial fills.
+- [Positions & Balances](https://developer.tastytrade.com/docs/concepts/positions-and-balances.md): Balances (cash, net-liq, buying power) and positions (quantity, mark, cost basis).
+- [Market Data](https://developer.tastytrade.com/docs/concepts/market-data.md): REST market data by instrument type, fields, and the 100-symbol batch limit.
+- [Streaming](https://developer.tastytrade.com/docs/concepts/streaming.md): DXLink market-data streaming and the account-update WebSocket.
+- [Margin & Risk](https://developer.tastytrade.com/docs/concepts/margin-and-risk.md): Margin requirements, the margin dry-run, trading status, and risk parameters.
+- [API Versions](https://developer.tastytrade.com/docs/concepts/api-versions.md): Date-based versions, the Accept-Version header, 6-month deprecation windows, and the 406 for a retired version.
+
+## Guides
+- [Idempotency & retries](https://developer.tastytrade.com/docs/guides/idempotency-and-retries.md): Safe retries with a unique external-identifier + status checks (no idempotency-key header; the API does not deduplicate).
+- [Rate limits & backoff](https://developer.tastytrade.com/docs/guides/rate-limits-and-backoff.md): 429 thresholds, failed-login IP block, exponential backoff, streaming/batching to reduce load.
+- [Place an equity order](https://developer.tastytrade.com/docs/guides/place-an-equity-order.md): Step-by-step: dry-run then submit a single-leg equity order, safely.
+- [Multi-leg spreads](https://developer.tastytrade.com/docs/guides/multi-leg-spreads.md): Build verticals, iron condors, and strangles as multi-leg option orders.
+- [Error handling](https://developer.tastytrade.com/docs/guides/error-handling.md): Read the error envelope, branch on the code, and recover via the doc_url anchor convention.
+- [Stream market data](https://developer.tastytrade.com/docs/guides/stream-market-data.md): Connect to the DXLink market-data WebSocket: token, SETUP/AUTH, channel, subscribe, read feed.
+- [Stream account updates](https://developer.tastytrade.com/docs/guides/stream-account-updates.md): Subscribe to the account WebSocket for live order, position, and balance notifications.
+- [Run a backtest](https://developer.tastytrade.com/docs/guides/backtesting.md): Submit a backtest, poll for completion, and read the results.
+- [Manage watchlists](https://developer.tastytrade.com/docs/guides/watchlists.md): Create, read, update, and delete watchlists and their entries.
+- [Pagination & filtering](https://developer.tastytrade.com/docs/guides/pagination-and-filtering.md): Page through large collections and filter/sort list endpoints.
+
+## SDKs & Tools
+- [MCP Server](https://developer.tastytrade.com/docs/sdks-and-tools/mcp-server.md): tastytrade MCP server — Tools/Resources/Prompts + dry-run-first safety model (managed, not self-hosted).
+
+## Help
+- [FAQ](https://developer.tastytrade.com/docs/faq.md): Common questions: unconfirmed_user, invalid_credentials, 401s, IP blocks, User-Agent, sandbox.
+
+## API Reference
+- [Error reference](https://developer.tastytrade.com/reference/errors.md): HTTP + domain error codes with causes & fixes (machine list at https://developer.tastytrade.com/errors.json).
+
+### Account Status
+- [GET /accounts/{account_number}/trading-status](https://developer.tastytrade.com/reference/account-status/getAccountsAccountNumberTradingStatus.md): Get Account Trading Status
+
+### Accounts and Customers
+- [GET /api-quote-tokens](https://developer.tastytrade.com/reference/accounts-and-customers/getApiQuoteTokens.md): Get API Quote Token
+- [GET /customers/{customer_id}](https://developer.tastytrade.com/reference/accounts-and-customers/getCustomersCustomerId.md): Get Customer
+- [GET /customers/{customer_id}/accounts](https://developer.tastytrade.com/reference/accounts-and-customers/getCustomersCustomerIdAccounts.md): List Customer Accounts
+- [GET /customers/{customer_id}/accounts/{account_number}](https://developer.tastytrade.com/reference/accounts-and-customers/getCustomersCustomerIdAccountsAccountNumber.md): Get Account
+
+### Backtesting
+- [GET /available-dates](https://developer.tastytrade.com/reference/backtesting/getAvailableDates.md): List Available Date Ranges
+- [GET /backtests](https://developer.tastytrade.com/reference/backtesting/getUsersBacktests.md): List Your Backtests
+- [POST /backtests](https://developer.tastytrade.com/reference/backtesting/postBacktests.md): Create A Backtest
+- [GET /backtests/{id}](https://developer.tastytrade.com/reference/backtesting/getBacktests.md): Get Backtest By ID
+- [POST /backtests/{id}/cancel](https://developer.tastytrade.com/reference/backtesting/cancelBacktests.md): Cancel A Running Backtest
+- [GET /backtests/{id}/logs](https://developer.tastytrade.com/reference/backtesting/getBacktestsLogs.md): Get Backtest Logs
+- [POST /simulate-trade](https://developer.tastytrade.com/reference/backtesting/simulateTrade.md): Simulate A Single Trade
+
+### Balances and Positions
+- [GET /accounts/{account_number}/balance-snapshots](https://developer.tastytrade.com/reference/balances-and-positions/getAccountsAccountNumberBalanceSnapshots.md): List Account Balance Snapshots
+- [GET /accounts/{account_number}/balances](https://developer.tastytrade.com/reference/balances-and-positions/getAccountsAccountNumberBalances.md): Get Account Balances
+- [GET /accounts/{account_number}/balances/{currency}](https://developer.tastytrade.com/reference/balances-and-positions/getAccountsAccountNumberBalancesCurrency.md): Get Account Balance By Currency
+- [GET /accounts/{account_number}/positions](https://developer.tastytrade.com/reference/balances-and-positions/getAccountsAccountNumberPositions.md): List Account Positions
+
+### Instruments
+- [GET /futures-option-chains/{symbol}](https://developer.tastytrade.com/reference/instruments/getFuturesOptionChainsSymbol.md): List Detailed Futures Option Chains
+- [GET /futures-option-chains/{symbol}/nested](https://developer.tastytrade.com/reference/instruments/getFuturesOptionChainsSymbolNested.md): List Nested Futures Option Chains
+- [GET /instruments/cryptocurrencies](https://developer.tastytrade.com/reference/instruments/getInstrumentsCryptocurrencies.md): List Cryptocurrencies
+- [GET /instruments/cryptocurrencies/{symbol}](https://developer.tastytrade.com/reference/instruments/getInstrumentsCryptocurrenciesSymbol.md): Get Cryptocurrency
+- [GET /instruments/equities](https://developer.tastytrade.com/reference/instruments/getInstrumentsEquities.md): List Equities
+- [GET /instruments/equities/{symbol}](https://developer.tastytrade.com/reference/instruments/getInstrumentsEquitiesSymbol.md): Get Equity
+- [GET /instruments/equities/active](https://developer.tastytrade.com/reference/instruments/getInstrumentsEquitiesActive.md): List Active Equities
+- [GET /instruments/equity-options/{symbol}](https://developer.tastytrade.com/reference/instruments/getInstrumentsEquityOptionsSymbol.md): Get Equity Option
+- [GET /instruments/future-option-products](https://developer.tastytrade.com/reference/instruments/getInstrumentsFutureOptionProducts.md): List Future Option Products
+- [GET /instruments/future-option-products/{exchange}/{root_symbol}](https://developer.tastytrade.com/reference/instruments/getInstrumentsFutureOptionProductsExchangeRootSymbol.md): Get Future Option Product
+- [GET /instruments/future-option-products/{root_symbol}](https://developer.tastytrade.com/reference/instruments/getInstrumentsFutureOptionProductsRootSymbol.md): Get Future Option Product By Root
+- [GET /instruments/future-options/{symbol}](https://developer.tastytrade.com/reference/instruments/getInstrumentsFutureOptionsSymbol.md): Get Future Option
+- [GET /instruments/future-products](https://developer.tastytrade.com/reference/instruments/getInstrumentsFutureProducts.md): List Future Products
+- [GET /instruments/future-products/{exchange}/{code}](https://developer.tastytrade.com/reference/instruments/getInstrumentsFutureProductsExchangeCode.md): Get Future Product
+- [GET /instruments/futures](https://developer.tastytrade.com/reference/instruments/getInstrumentsFutures.md): List Futures
+- [GET /instruments/futures/{symbol}](https://developer.tastytrade.com/reference/instruments/getInstrumentsFuturesSymbol.md): Get Future
+- [GET /instruments/quantity-decimal-precisions](https://developer.tastytrade.com/reference/instruments/getInstrumentsQuantityDecimalPrecisions.md): List Quantity Decimal Precisions
+- [GET /instruments/search](https://developer.tastytrade.com/reference/instruments/getInstrumentsSearch.md): getInstrumentsSearch
+- [GET /instruments/warrants](https://developer.tastytrade.com/reference/instruments/getInstrumentsWarrants.md): List Warrants
+- [GET /instruments/warrants/{symbol}](https://developer.tastytrade.com/reference/instruments/getInstrumentsWarrantsSymbol.md): Get Warrant
+- [GET /option-chains/{symbol}](https://developer.tastytrade.com/reference/instruments/getOptionChainsSymbol.md): List Detailed Option Chains
+- [GET /option-chains/{symbol}/compact](https://developer.tastytrade.com/reference/instruments/getOptionChainsSymbolCompact.md): List Compact Option Chains
+- [GET /option-chains/{symbol}/nested](https://developer.tastytrade.com/reference/instruments/getOptionChainsSymbolNested.md): List Nested Option Chains
+
+### Margin Requirements
+- [POST /margin/accounts/{account_number}/dry-run](https://developer.tastytrade.com/reference/margin-requirements/createMarginAccountsAccountNumberDryRun.md): Margin Requirements Dry Run
+- [GET /margin/accounts/{account_number}/requirements](https://developer.tastytrade.com/reference/margin-requirements/getMarginAccountsAccountNumberRequirements.md): Get Account Margin Requirements
+
+### Market Data
+- [GET /market-data/by-type](https://developer.tastytrade.com/reference/market-data/getMarketDataByType.md): Get Quotes By Instrument Type
+
+### Market Metrics
+- [GET /market-metrics](https://developer.tastytrade.com/reference/market-metrics/getMarketMetricsIndex.md): Get Market Metrics By Symbols
+- [GET /market-metrics/historic-corporate-events/dividends/{symbol}](https://developer.tastytrade.com/reference/market-metrics/getMarketMetricsDividendsSymbol.md): Get Historical Dividends
+- [GET /market-metrics/historic-corporate-events/earnings-reports/{symbol}](https://developer.tastytrade.com/reference/market-metrics/getMarketMetricsEarningsSymbol.md): Get Historical Earnings Reports
+
+### Market Sessions
+- [GET /market-time/equities/holidays](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeEquitiesHolidays.md): Get Equity Market Holidays
+- [GET /market-time/equities/sessions/current](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeEquitiesSessionsCurrent.md): Get Current Equities Session
+- [GET /market-time/equities/sessions/next](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeEquitiesSessionsNext.md): Get Next Equities Session
+- [GET /market-time/equities/sessions/previous](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeEquitiesSessionsPrevious.md): Get Previous Equities Session
+- [GET /market-time/futures/holidays/{instrument_collection}](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeFuturesHolidaysInstrumentCollection.md): Get Futures Market Holidays By Exchange
+- [GET /market-time/futures/sessions/current](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeFuturesSessionsCurrent.md): Get Current Futures Sessions
+- [GET /market-time/futures/sessions/current/{instrument_collection}](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeFuturesSessionsCurrentInstrumentCollection.md): Get Current Futures Session By Exchange
+- [GET /market-time/futures/sessions/next/{instrument_collection}](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeFuturesSessionsNextInstrumentCollection.md): Get Next Futures Session By Exchange
+- [GET /market-time/futures/sessions/previous/{instrument_collection}](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeFuturesSessionsPreviousInstrumentCollection.md): Get Previous Futures Session By Exchange
+- [GET /market-time/sessions](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeSessions.md): List Sessions For Date Range
+- [GET /market-time/sessions/current](https://developer.tastytrade.com/reference/market-sessions/getMarketTimeSessionsCurrent.md): Get Current Sessions By Collection
+
+### Net Liquidating Value History
+- [GET /accounts/{accountNumber}/net-liq/history](https://developer.tastytrade.com/reference/net-liquidating-value-history/getNetLiqHistory.md): Get Net-Liq History For Account
+
+### Orders
+- [GET /accounts/{account_number}/complex-orders](https://developer.tastytrade.com/reference/orders/getAccountsAccountNumberComplexOrders.md): List Complex Orders
+- [POST /accounts/{account_number}/complex-orders](https://developer.tastytrade.com/reference/orders/postAccountsAccountNumberComplexOrders.md): Submit Complex Order
+- [GET /accounts/{account_number}/complex-orders/{id}](https://developer.tastytrade.com/reference/orders/getAccountsAccountNumberComplexOrdersId.md): Get Complex Order
+- [DELETE /accounts/{account_number}/complex-orders/{id}](https://developer.tastytrade.com/reference/orders/deleteAccountsAccountNumberComplexOrdersId.md): Cancel Complex Order
+- [PATCH /accounts/{account_number}/complex-orders/{id}](https://developer.tastytrade.com/reference/orders/patchAccountsAccountNumberComplexOrdersId.md): Edit PAIRS Complex Order
+- [POST /accounts/{account_number}/complex-orders/{id}/dry-run](https://developer.tastytrade.com/reference/orders/postAccountsAccountNumberComplexOrdersIdDryRun.md): Dry Run Complex Order Edit
+- [POST /accounts/{account_number}/complex-orders/dry-run](https://developer.tastytrade.com/reference/orders/postAccountsAccountNumberComplexOrdersDryRun.md): Dry Run Complex Order
+- [GET /accounts/{account_number}/complex-orders/live](https://developer.tastytrade.com/reference/orders/getAccountsAccountNumberComplexOrdersLive.md): List Today's Complex Orders
+- [GET /accounts/{account_number}/orders](https://developer.tastytrade.com/reference/orders/getAccountsAccountNumberOrders.md): Search Orders
+- [POST /accounts/{account_number}/orders](https://developer.tastytrade.com/reference/orders/postAccountsAccountNumberOrders.md): Submit Order
+- [GET /accounts/{account_number}/orders/{id}](https://developer.tastytrade.com/reference/orders/getAccountsAccountNumberOrdersId.md): Get Order
+- [PUT /accounts/{account_number}/orders/{id}](https://developer.tastytrade.com/reference/orders/putAccountsAccountNumberOrdersId.md): Replace Order
+- [DELETE /accounts/{account_number}/orders/{id}](https://developer.tastytrade.com/reference/orders/deleteAccountsAccountNumberOrdersId.md): Cancel Order
+- [PATCH /accounts/{account_number}/orders/{id}](https://developer.tastytrade.com/reference/orders/patchAccountsAccountNumberOrdersId.md): Edit Order
+- [POST /accounts/{account_number}/orders/{id}/dry-run](https://developer.tastytrade.com/reference/orders/postAccountsAccountNumberOrdersIdDryRun.md): Dry Run Order Edit
+- [POST /accounts/{account_number}/orders/dry-run](https://developer.tastytrade.com/reference/orders/postAccountsAccountNumberOrdersDryRun.md): Dry Run Order
+- [GET /accounts/{account_number}/orders/live](https://developer.tastytrade.com/reference/orders/getAccountsAccountNumberOrdersLive.md): List Today's Orders
+- [GET /customers/{customer_id}/orders](https://developer.tastytrade.com/reference/orders/getCustomersCustomerIdOrders.md): Search Customer Orders
+- [GET /customers/{customer_id}/orders/live](https://developer.tastytrade.com/reference/orders/getCustomersCustomerIdOrdersLive.md): List Customer's Today's Orders
+
+### Quote Alerts
+- [GET /quote-alerts](https://developer.tastytrade.com/reference/quote-alerts/getQuoteAlerts.md): List Quote Alerts
+- [POST /quote-alerts](https://developer.tastytrade.com/reference/quote-alerts/postQuoteAlerts.md): Create Quote Alert
+- [DELETE /quote-alerts/{alert_external_id}](https://developer.tastytrade.com/reference/quote-alerts/deleteQuoteAlertsAlertExternalId.md): Cancel Quote Alert
+
+### Risk Parameters
+- [GET /accounts/{account_number}/expected-price-ranges/equity/{underlying_symbol}/effective](https://developer.tastytrade.com/reference/risk-parameters/getAccountsAccountNumberExpectedPriceRangesEquityUnderlyingSymbolEffective.md): getAccountsAccountNumberExpectedPriceRangesEquityUnderlyingSymbolEffective
+- [GET /accounts/{account_number}/expected-price-ranges/future/{underlying_symbol}/effective](https://developer.tastytrade.com/reference/risk-parameters/getAccountsAccountNumberExpectedPriceRangesFutureUnderlyingSymbolEffective.md): getAccountsAccountNumberExpectedPriceRangesFutureUnderlyingSymbolEffective
+- [GET /accounts/{account_number}/margin-requirements/{underlying_symbol}/effective](https://developer.tastytrade.com/reference/risk-parameters/getAccountsAccountNumberMarginRequirementsUnderlyingSymbolEffective.md): Get Effective Margin Requirements
+- [GET /accounts/{account_number}/position-limit](https://developer.tastytrade.com/reference/risk-parameters/getAccountsAccountNumberPositionLimit.md): Get Account Position Limit
+
+### Symbol Search
+- [GET /symbols/search/{symbol}](https://developer.tastytrade.com/reference/symbol-search/searchSymbols.md): Search Symbols
+
+### Transactions
+- [GET /accounts/{account_number}/trade-volume-promotions/{promo_code}](https://developer.tastytrade.com/reference/transactions/getAccountsAccountNumberTradeVolumePromotionsPromoCode.md): getAccountsAccountNumberTradeVolumePromotionsPromoCode
+- [GET /accounts/{account_number}/transactions](https://developer.tastytrade.com/reference/transactions/getAccountsAccountNumberTransactions.md): List Account Transactions
+- [GET /accounts/{account_number}/transactions/{id}](https://developer.tastytrade.com/reference/transactions/getAccountsAccountNumberTransactionsId.md): Get Transaction By ID
+- [GET /accounts/{account_number}/transactions/total-fees](https://developer.tastytrade.com/reference/transactions/getAccountsAccountNumberTransactionsTotalFees.md): Get Total Fees For A Day
+
+### Watchlists
+- [GET /pairs-watchlists](https://developer.tastytrade.com/reference/watchlists/getPairsWatchlists.md): List Pairs Watchlists
+- [GET /pairs-watchlists/{pairs_watchlist_name}](https://developer.tastytrade.com/reference/watchlists/getPairsWatchlistsPairsWatchlistName.md): Get Pairs Watchlist
+- [GET /public-watchlists](https://developer.tastytrade.com/reference/watchlists/getPublicWatchlists.md): List Public Watchlists
+- [GET /public-watchlists/{watchlist_name}](https://developer.tastytrade.com/reference/watchlists/getPublicWatchlistsWatchlistName.md): Get Public Watchlist
+- [GET /watchlists](https://developer.tastytrade.com/reference/watchlists/getWatchlists.md): List Watchlists
+- [POST /watchlists](https://developer.tastytrade.com/reference/watchlists/postWatchlists.md): Create Watchlist
+- [GET /watchlists/{watchlist_name}](https://developer.tastytrade.com/reference/watchlists/getWatchlistsWatchlistName.md): Get Watchlist
+- [PUT /watchlists/{watchlist_name}](https://developer.tastytrade.com/reference/watchlists/putWatchlistsWatchlistName.md): Replace Watchlist
+- [DELETE /watchlists/{watchlist_name}](https://developer.tastytrade.com/reference/watchlists/deleteWatchlistsWatchlistName.md): Delete Watchlist
+
+## Downloads
+- Postman collection: https://developer.tastytrade.com/postman/tastytrade.postman_collection.json (environment: https://developer.tastytrade.com/postman/tastytrade.postman_environment.json)
+- Streaming AsyncAPI 2.6: https://developer.tastytrade.com/asyncapi/tastytrade-streaming.asyncapi.json (https://developer.tastytrade.com/asyncapi/tastytrade-streaming.asyncapi.yaml)
+- Account Status OpenAPI 3.1: https://developer.tastytrade.com/openapi/account-status.json (https://developer.tastytrade.com/openapi/account-status.yaml)
+- Accounts and Customers OpenAPI 3.1: https://developer.tastytrade.com/openapi/accounts-and-customers.json (https://developer.tastytrade.com/openapi/accounts-and-customers.yaml)
+- Backtesting OpenAPI 3.1: https://developer.tastytrade.com/openapi/backtesting.json (https://developer.tastytrade.com/openapi/backtesting.yaml)
+- Balances and Positions OpenAPI 3.1: https://developer.tastytrade.com/openapi/balances-and-positions.json (https://developer.tastytrade.com/openapi/balances-and-positions.yaml)
+- Instruments OpenAPI 3.1: https://developer.tastytrade.com/openapi/instruments.json (https://developer.tastytrade.com/openapi/instruments.yaml)
+- Margin Requirements OpenAPI 3.1: https://developer.tastytrade.com/openapi/margin-requirements.json (https://developer.tastytrade.com/openapi/margin-requirements.yaml)
+- Market Data OpenAPI 3.1: https://developer.tastytrade.com/openapi/market-data.json (https://developer.tastytrade.com/openapi/market-data.yaml)
+- Market Metrics OpenAPI 3.1: https://developer.tastytrade.com/openapi/market-metrics.json (https://developer.tastytrade.com/openapi/market-metrics.yaml)
+- Market Sessions OpenAPI 3.1: https://developer.tastytrade.com/openapi/market-sessions.json (https://developer.tastytrade.com/openapi/market-sessions.yaml)
+- Net Liquidating Value History OpenAPI 3.1: https://developer.tastytrade.com/openapi/net-liquidating-value-history.json (https://developer.tastytrade.com/openapi/net-liquidating-value-history.yaml)
+- Orders OpenAPI 3.1: https://developer.tastytrade.com/openapi/orders.json (https://developer.tastytrade.com/openapi/orders.yaml)
+- Quote Alerts OpenAPI 3.1: https://developer.tastytrade.com/openapi/quote-alerts.json (https://developer.tastytrade.com/openapi/quote-alerts.yaml)
+- Risk Parameters OpenAPI 3.1: https://developer.tastytrade.com/openapi/risk-parameters.json (https://developer.tastytrade.com/openapi/risk-parameters.yaml)
+- Symbol Search OpenAPI 3.1: https://developer.tastytrade.com/openapi/symbol-search.json (https://developer.tastytrade.com/openapi/symbol-search.yaml)
+- Transactions OpenAPI 3.1: https://developer.tastytrade.com/openapi/transactions.json (https://developer.tastytrade.com/openapi/transactions.yaml)
+- Watchlists OpenAPI 3.1: https://developer.tastytrade.com/openapi/watchlists.json (https://developer.tastytrade.com/openapi/watchlists.yaml)
+
+## Instructions
+
+Canonical golden-path guidance for agents using the tastytrade Open API. This
+is the single source for the `## Instructions` block in `/llms.txt`, the
+`/instructions.md` page, and `/skill.md` (G-7). Keep it accurate and short.
+
+## Environments
+
+- **Sandbox** (default for development): `https://api.cert.tastyworks.com` — use this until verified. Data resets ~every 24h; REST `/market-data` and `/market-metrics` return 502; for an account with a customer record, `/api-quote-tokens` returned a `demo`-level token with a `/delayed` URL.
+- **Production**: `https://api.tastyworks.com` — real money. Only after explicit human approval.
+
+## Authentication
+
+- Obtain an OAuth2 **access token** (15-minute expiry) and send it as `Authorization: Bearer <token>` on every request.
+- **Always set a `User-Agent` header** — requests without one are rejected.
+- Never log, echo, or commit tokens or secrets.
+
+## Placing orders (money-moving — follow exactly)
+
+1. **Dry-run first.** Submit the order to the dry-run / margin-dry-run endpoint and confirm it returns **no errors** (check buying-power and margin impact).
+2. **Only then submit** — and set a unique **`external-identifier`** in the order body so you can recognize the order on retry (it is echoed back on the order object; responses also carry a system-assigned `ext-client-order-id`). tastytrade has **no idempotency-key header and does NOT deduplicate retried submissions**: if a submit is uncertain (timeout/5xx), query `GET /accounts/{account_number}/orders` with a `start-date` on or before the day you submitted, in US Eastern time (for example, the previous day), or `/orders/live`, for your `external-identifier` **before** resubmitting. See the idempotency & retries guide.
+3. Prefer **sandbox** until the full flow is verified. Treat order placement as irreversible; get human confirmation for production.
+
+## Symbology
+
+Use tastytrade symbology: equities (`AAPL`), OCC equity options, futures (prefixed `/`), future options (prefixed `./`), and cryptocurrency pairs.
+
+## Market data & streaming
+
+- REST market data: `GET /market-data/by-type` (≤100 symbols).
+- Streaming: DXLink WebSocket with the **COMPACT** format; obtain an API quote token (`GET /api-quote-tokens`, 24h expiry) first.
+- Account streamer (`wss://streamer.cert.tastyworks.com` sandbox, `wss://streamer.tastyworks.com` production): send `connect` first, and set every message's `auth-token` to `Bearer <access_token>`, the full `Authorization` header value. A `connect` with a bare access token fails with `Unknown domain`.
+
+## Rate limits & errors
+
+- Respect rate limits; on `429`, **back off exponentially** and retry.
+- Branch on the error **code**, not message text. Map API errors to the error reference for remediation.
+
+## MCP server
+
+For agent-driven workflows, consider the tastytrade **MCP server** — self-hosted and open source at https://github.com/tastytrade/tastytrade-mcp. The five order-submitting tools are gated behind a dry-run-first confirmation token; the other seven destructive tools act on the first call. **Its default endpoint is production** — set `TASTYTRADE_ENV=sandbox`, or `TASTYTRADE_READ_ONLY=1` to withhold every write. See the MCP server docs.
+
+Connecting an AI system to a tastytrade account is subject to the tastytrade MCP Server Disclosures: https://developer.tastytrade.com/disclosures/tastytrade-mcp-server-disclosures.pdf. tastytrade does not endorse or recommend any third-party AI system and is not responsible for any information, output, or trading activity generated by or through it; you are responsible for all orders placed from your account, including by an automated or unattended system.
