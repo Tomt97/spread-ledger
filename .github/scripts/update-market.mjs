@@ -98,8 +98,9 @@ const spot = esLast.c - basisNow;            // SPX equivalent now (ES trades ne
 /* ---------- SPX options: GEX and implied moves ---------- */
 let chain = null;
 // where the option chain came from, or why it's missing, so the app can say it (Actions logs aren't readable from here)
-let chainStatus = { source: process.env.TRADIER_TOKEN ? "tradier" : "cboe", ok: false, error: null };
-try { chain = await getChain("SPX", { maxDays: 60, cboeHeaders: UA.headers }); chainStatus.ok = !!chain?.data?.options?.length; }
+let chainStatus = { source: process.env.TASTY_REFRESH_TOKEN ? "tastytrade" : process.env.TRADIER_TOKEN ? "tradier" : "cboe", ok: false, error: null };
+// tastytrade quotes cost a request per 100 options: the next ~2 weeks within 6% of the price cover the 1-2DTE ideas
+try { chain = await getChain("SPX", process.env.TASTY_REFRESH_TOKEN ? { maxDays: 12, band: 0.06 } : { maxDays: 60, cboeHeaders: UA.headers }); chainStatus.ok = !!chain?.data?.options?.length; }
 catch (e) { console.error(`SPX chain: ${e.message}`); chainStatus.error = e.message; }
 // Right after the open the delayed feed has every bid, ask and gamma at 0 (its 15-minute delay still sits before 9:30).
 // Building from that gave no ranges and no GEX, so this run stops and the previous market.json and predictions.json stay.
@@ -144,7 +145,8 @@ if (chain?.data?.options){
   for (let i = 1; i < grid.length; i++){ const [x0, y0] = grid[i - 1], [x1, y1] = grid[i];
     if ((y0 <= 0 && y1 > 0) || (y0 >= 0 && y1 < 0)){ const x = x0 + (x1 - x0) * (-y0) / (y1 - y0); if (flip == null || Math.abs(x - S) < Math.abs(flip - S)) flip = x; } }
   const top = rows.map(r => [r[0], r[1] + r[2]]).filter(r => Math.abs(r[0] / S - 1) < 0.04).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 4).map(r => r[0]);
-  gex = { spot: r2(S), asOf: chain.timestamp || null, total: Math.round(total), flip: flip && r2(flip), callWall, putWall, magnets: top,
+  // no open interest (tastytrade REST) means no gamma exposure: leave GEX out rather than show zeros
+  gex = chain.noOI ? null : { spot: r2(S), asOf: chain.timestamp || null, total: Math.round(total), flip: flip && r2(flip), callWall, putWall, magnets: top,
           byStrike: rows.filter(r => Math.abs(r[0] / S - 1) <= 0.05).map(r => [r[0], Math.round(r[1]), Math.round(r[2])]),
           curve: grid.map(([x, y]) => [r2(x), Math.round(y)]) };
   // Implied move for each expiration from the at-the-money straddle (PM-settled SPXW only).

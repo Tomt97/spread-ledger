@@ -120,6 +120,12 @@ with Firebase Auth + Firestore (`firestore.rules`, published by the owner in the
   `chain-source.mjs` `getChain(sym, {maxDays})` reads Tradier when the repo secret TRADIER_TOKEN is set (variable
   TRADIER_SANDBOX=1 for a free sandbox token: 15-min delayed, no greeks, so IV/delta/gamma come from Black-Scholes on the
   mid) and returns CBOE's JSON shape, so update-quotes/update-market are unchanged. No token: CBOE as before.
+  tastytrade (owner has an account; preferred when set): secrets TASTY_REFRESH_TOKEN + TASTY_CLIENT_SECRET from a personal
+  OAuth grant (refresh token never expires; scope `read` is enough). `/option-chains/{sym}/nested` + `/market-data/by-type`
+  (≤100 symbols a call, real-time). No greeks or open interest over REST: greeks from Black-Scholes, `noOI` → GEX left out.
+  update-market asks for 12 days within 6% of SPX. Docs are saved by research.yml (`fetch-docs.mjs`) since this session can't
+  reach developer.tastytrade.com. Caution: quotes.json/market.json are public files; publishing real-time quotes may breach
+  the data agreement (owner informed).
 - Closing prices (prices.json on main, used to settle expired trades): `update-prices.mjs` also runs in every hourly
   quotes.yml run ("Save today's closing prices"), because prices.yml's GitHub schedule can skip a day (Dec 4, 2026), and the
   after-4:15 quote fallback depends on CBOE quotes, which are blocked.

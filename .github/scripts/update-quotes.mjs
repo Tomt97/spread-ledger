@@ -41,7 +41,7 @@ for (const sym of symbols) {
   const maxDays = idx ? 70 : 270, band = idx ? 0.08 : 0.25;     // indexes have far more strikes; keep the file small
   let json;
   try {
-    json = await getChain(sym, { maxDays, cboeHeaders: { "User-Agent": "Mozilla/5.0 (spread-ledger quotes)" } });
+    json = await getChain(sym, { maxDays, band, cboeHeaders: { "User-Agent": "Mozilla/5.0 (spread-ledger quotes)" } });
   } catch (e) { console.error(`${sym}: ${e.message}`); continue; }
   const d = json?.data, px = +d?.current_price;
   if (!d || !isFinite(px)) { console.error(`${sym}: no data`); continue; }

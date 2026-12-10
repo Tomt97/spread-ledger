@@ -51,6 +51,8 @@ jobs:
           FORCE: ${{ inputs.force == true && 'true' || 'false' }}
           TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
           TRADIER_SANDBOX: ${{ vars.TRADIER_SANDBOX }}
+          TASTY_REFRESH_TOKEN: ${{ secrets.TASTY_REFRESH_TOKEN }}
+          TASTY_CLIENT_SECRET: ${{ secrets.TASTY_CLIENT_SECRET }}
       - name: Update the economic event calendar
         continue-on-error: true
         run: node .github/scripts/update-events.mjs
@@ -63,6 +65,8 @@ jobs:
           PRED_FILE: prev/predictions.json
           TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
           TRADIER_SANDBOX: ${{ vars.TRADIER_SANDBOX }}
+          TASTY_REFRESH_TOKEN: ${{ secrets.TASTY_REFRESH_TOKEN }}
+          TASTY_CLIENT_SECRET: ${{ secrets.TASTY_CLIENT_SECRET }}
       - name: Save today's closing prices
         # The hourly run starts reliably; prices.yml's own GitHub schedule often runs late or not at all (Dec 4, 2026), which
         # left expired trades unsettled. update-prices.mjs skips an unfinished day, so this only adds a close after 4 pm ET.
