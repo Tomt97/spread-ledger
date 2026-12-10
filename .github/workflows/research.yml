@@ -19,6 +19,9 @@ jobs:
         run: |
           mkdir prev
           git fetch -q --depth=1 origin quotes && git --work-tree=prev checkout FETCH_HEAD -- events.json || true
+      - name: tastytrade API docs
+        continue-on-error: true
+        run: node .github/scripts/fetch-docs.mjs
       - name: Range model check
         continue-on-error: true
         run: node .github/scripts/backtest-model.mjs > model.txt 2>&1; tail -c 1500 model.txt
@@ -36,7 +39,7 @@ jobs:
         run: node .github/scripts/dte-study.mjs > dte.txt 2>&1; tail -c 6000 dte.txt
       - name: Save results on the research branch
         run: |
-          mkdir out && cp *.json *.txt out/ 2>/dev/null; cd out && ls
+          mkdir out && cp *.json *.txt out/ 2>/dev/null; cp -r docs-tasty out/ 2>/dev/null; cd out && ls
           git init -q -b research
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
