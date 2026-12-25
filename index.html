@@ -155,6 +155,8 @@ tbody tr:last-child td{border-bottom:none}
 .signupalert{background:var(--accent-soft);border-color:var(--accent)}
 .invite{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 16px 12px;padding:12px 14px;border:1px dashed var(--accent);border-radius:var(--r);background:var(--accent-soft)}
 .rangebar{display:flex;gap:10px 14px;align-items:flex-end;flex-wrap:wrap}
+body[data-view]:not([data-view="stats"]) .statsonly{display:none}
+#years td,#years th{white-space:nowrap}
 .rangecustom{display:flex;gap:8px;flex-wrap:wrap}
 .rangecustom .field{width:160px}
 .calnav{display:flex;align-items:center;gap:6px}
@@ -345,7 +347,7 @@ body:not(.admin) .adm{display:none!important}
     <div id="mktRows" style="display:grid;gap:8px"></div>
   </section>
 
-  <section class="rangebar" aria-label="Timeframe" data-views="stats">
+  <section class="rangebar" aria-label="Timeframe" data-views="home trades stats">
     <div class="tabs" role="group" aria-label="Timeframe" id="rangeTabs"></div>
     <div class="rangecustom" id="rangeCustom" hidden>
       <label class="field"><span class="label">From</span><input type="date" id="rangeFrom"></label>
@@ -353,8 +355,8 @@ body:not(.admin) .adm{display:none!important}
     </div>
     <span class="hint" id="rangeHint"></span>
     <span class="spacer" style="flex:1"></span>
-    <button class="btn small rw" type="button" data-act="shareOpen">Share progress</button>
-    <button class="btn small" type="button" id="exportBtn" data-act="exportXlsx">Export to Excel</button>
+    <button class="btn small rw statsonly" type="button" data-act="shareOpen">Share progress</button>
+    <button class="btn small statsonly" type="button" id="exportBtn" data-act="exportXlsx">Export to Excel</button>
   </section>
 
   <section class="kpis" id="kpis" aria-label="Performance summary" data-views="home stats"></section>
@@ -369,6 +371,11 @@ body:not(.admin) .adm{display:none!important}
       <div class="scroll" id="strats"></div>
     </section>
   </div>
+
+  <section class="panel card" aria-labelledby="yearsTitle" data-views="stats">
+    <div class="card-head"><h2 id="yearsTitle">Year by year</h2><span class="hint">closed trades, by the year they closed · tap a year to open it</span></div>
+    <div class="scroll" id="years"></div>
+  </section>
 
   <section class="panel card" aria-labelledby="calTitle" data-views="stats">
     <div class="card-head">
@@ -970,9 +977,18 @@ function renderMarket(S){
 }
 
 /* ---------- timeframe filter + P&L calendar ----------
-   Closed trades count in the period they were closed (or expired); open trades always show. */
-let range = {key: "all", from: "", to: ""};
+   Closed trades count in the period they were closed (or expired); open trades always show.
+   Trading years (owner's request, Dec 2026): the dashboard opens on the current year ("year", which rolls over by itself
+   on Jan 1), so each year starts at zero while positions still open (e.g. expiring next year) carry over and count in
+   the year they close. Earlier years are an archive ("y2026"): that year's closed trades only. "All" shows everything. */
+let range = {key: "year", from: "", to: ""};
 try { range = {...range, ...JSON.parse(localStorage.getItem("spread-ledger-range") || "{}")}; } catch {}
+try { if (!localStorage.getItem("spread-ledger-range-v2")){ range.key = "year"; localStorage.setItem("spread-ledger-range-v2", "1"); } } catch {}
+if (range.key === "ytd") range.key = "year";
+const thisYear = () => todayISO().slice(0, 4);
+const pastYear = () => /^y\d{4}$/.test(range.key) && range.key.slice(1) < thisYear() ? range.key.slice(1) : null;
+// years with closed trades in the account(s) shown, newest first
+const tradeYears = () => [...new Set(visibleTrades().filter(t => t.p).map(t => evalTrade(t)).filter(e => e.pnl != null && e.closeDate).map(e => e.closeDate.slice(0, 4)))].sort().reverse();
 let calMonth = "", dayFilter = "";
 const isoAdd = (iso, months, days = 0) => { const [y,m,d] = iso.split("-").map(Number); const dt = new Date(y, m - 1 + months, d + days);
   return `${dt.getFullYear()}-${pad2(dt.getMonth()+1)}-${pad2(dt.getDate())}`; };
@@ -983,25 +999,29 @@ function rangeBounds(){
     case "3m": return [isoAdd(today, -3, 1), today];
     case "6m": return [isoAdd(today, -6, 1), today];
     case "1y": return [isoAdd(today, -12, 1), today];
-    case "ytd": return [today.slice(0,4) + "-01-01", today];
+    case "year": return [today.slice(0,4) + "-01-01", today.slice(0,4) + "-12-31"];
     case "custom": return [range.from || "0000-01-01", range.to || "9999-12-31"];
-    default: return null;
+    default: return /^y\d{4}$/.test(range.key) ? [range.key.slice(1) + "-01-01", range.key.slice(1) + "-12-31"] : null;
   }
 }
 function inRange(t){
   const b = rangeBounds(); if (!b) return true;
   const e = evalTrade(t);
-  if (e.pnl == null) return true;                       // still open or awaiting settlement
+  if (e.pnl == null) return !pastYear();                // still open or awaiting settlement (not part of an archived year)
   return e.closeDate >= b[0] && e.closeDate <= b[1];
 }
 function saveRange(){ try { localStorage.setItem("spread-ledger-range", JSON.stringify(range)); } catch {} }
 function renderRange(){
-  const names = {all: "All", "1m": "1M", "3m": "3M", "6m": "6M", ytd: "YTD", "1y": "1Y", custom: "Custom"};
-  $("#rangeTabs").innerHTML = Object.entries(names).map(([k, n]) => `<button type="button" data-range="${k}" aria-pressed="${range.key === k}">${n}</button>`).join("");
+  const past = tradeYears().filter(y => y < thisYear());
+  if (pastYear() && !past.includes(pastYear())) past.unshift(pastYear());
+  const names = {year: thisYear(), ...Object.fromEntries(past.map(y => ["y" + y, y])), all: "All years", "1m": "1M", "3m": "3M", "6m": "6M", "1y": "1Y", custom: "Custom"};
+  $("#rangeTabs").innerHTML = Object.entries(names).map(([k, n]) => `<button type="button" data-range="${k}" aria-pressed="${range.key === k}">${n}${k.startsWith("y") && k !== "year" ? ' <span class="ct">archive</span>' : ""}</button>`).join("");
   $("#rangeCustom").hidden = range.key !== "custom";
   if (range.key === "custom"){ if (document.activeElement !== $("#rangeFrom")) $("#rangeFrom").value = range.from; if (document.activeElement !== $("#rangeTo")) $("#rangeTo").value = range.to; }
   const b = rangeBounds();
-  $("#rangeHint").textContent = !b ? "All closed trades" : `Closed ${range.key === "custom" && !range.from ? "through" : "from " + fmtDate(b[0]) + " to"} ${range.key === "custom" && !range.to ? "today" : fmtDate(b[1])} · open trades always shown`;
+  $("#rangeHint").textContent = !b ? "Every year together · open trades always shown"
+    : range.key === "year" ? `${thisYear()} · trades closed this year · open trades (including ones expiring next year) carry over`
+    : pastYear() ? `${pastYear()} archive · trades closed that year` : `Closed ${range.key === "custom" && !range.from ? "through" : "from " + fmtDate(b[0]) + " to"} ${range.key === "custom" && !range.to ? "today" : fmtDate(b[1])} · open trades always shown`;
 }
 const compactMoney = v => { const a = Math.abs(v), s = v < 0 ? "−" : "+";
   return a >= 10000 ? `${s}$${(a/1000).toFixed(0)}k` : a >= 1000 ? `${s}$${(a/1000).toFixed(1)}k` : `${s}$${Math.round(a)}`; };
@@ -1105,7 +1125,7 @@ function render(){
   $("#membersView").hidden = page !== "members";
   if (page === "members"){ renderMembers(); return; }
   const S = computeStats(visibleTrades().filter(inRange));
-  renderRange(); renderCalendar();
+  renderRange(); renderCalendar(); renderYears();
   renderAccts(); renderMarket(S); renderKpis(S); renderAlert(S); renderEquity(S); renderStrats(S); renderTabs(S); renderBlotter(S);
   if (acctSheet && !acctDirty) renderAcctSheet();
   if (openId) { const t = trades.find(x => x.id === openId); if (t && sheetMode === "view" && !sheetDirty) renderSheet(); else if (!t) closeSheet(); }
@@ -1304,6 +1324,22 @@ function renderStrats(S){
     ${S.strats.map((s,i)=>`<tr><td><span class="strat">${esc(s.name)}</span>${i===0?' <span class="pill win" style="margin-left:4px">Top</span>':''}
       <div style="height:4px;margin-top:6px;background:var(--sunk);border-radius:2px"><div style="height:4px;border-radius:2px;width:${(Math.abs(s.pnl)/maxAbs*100).toFixed(1)}%;background:${s.pnl>=0?"var(--gain)":"var(--loss)"}"></div></div></td>
       <td class="r num">${s.n}</td><td class="r num">${Math.round(s.w/s.n*100)}%</td><td class="r num ${pnlClass(s.pnl)}">${money(s.pnl)}</td></tr>`).join("")}
+  </tbody></table>`;
+}
+
+function renderYears(){
+  const el = $("#years"); if (!el) return;
+  const ys = tradeYears();
+  if (!ys.length){ el.innerHTML = `<div class="empty" style="padding:20px 8px">Each year's results appear here once trades close.</div>`; return; }
+  const rows = ys.map(y => { const S = computeStats(visibleTrades().filter(t => { const e = t.p && evalTrade(t); return e && e.pnl != null && (e.closeDate || "").startsWith(y); }));
+    const months = {}; S.closed.forEach(r => { const m = r.e.closeDate.slice(0, 7); months[m] = (months[m] || 0) + r.e.pnl; });
+    const best = Object.entries(months).sort((a, b) => b[1] - a[1])[0];
+    return {y, S, best}; });
+  el.innerHTML = `<table><thead><tr><th>Year</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">Net P&amp;L</th><th class="r">Avg / trade</th><th class="r">Max drawdown</th><th class="r">Best month</th></tr></thead><tbody>
+    ${rows.map(({y, S, best}) => `<tr class="click" data-range="${y === thisYear() ? "year" : "y" + y}" tabindex="0"><td><b>${y}</b>${y === thisYear() ? ' <span class="pill open">Current</span>' : ' <span class="pill flat">Archive</span>'}</td>
+      <td class="r num">${S.closed.length}</td><td class="r num">${S.winRate == null ? "—" : Math.round(S.winRate * 100) + "%"}</td>
+      <td class="r num ${pnlClass(S.total)}" style="font-weight:700">${money(S.total)}</td><td class="r num ${pnlClass(S.avg || 0)}">${S.avg == null ? "—" : money(S.avg)}</td>
+      <td class="r num loss">${S.dd ? money(-Math.abs(S.dd)) : "—"}</td><td class="r num">${best ? `${MON_N[+best[0].slice(5) - 1]} <span class="${pnlClass(best[1])}">${compactMoney(best[1])}</span>` : "—"}</td></tr>`).join("")}
   </tbody></table>`;
 }
 

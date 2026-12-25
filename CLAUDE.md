@@ -186,6 +186,15 @@ with Firebase Auth + Firestore (`firestore.rules`, published by the owner in the
   each, the closing fee on the closed side. Partial contracts leave the rest as the iron condor. Imported trades keep
   their thinkorswim legs per side (`tosLegs`) so a later CSV import still matches the open side.
 
+## Years and the archive (owner's request, Dec 25 2026)
+- The timeframe bar (Home, Trades, Stats) defaults to the current year (`range.key` "year", follows the clock, so Jan 1
+  starts a fresh year at $0). Closed trades count in the year they closed; open trades always carry over into the current
+  year (including ones opened last year that expire next year). Past years are tabs marked "archive" (`y2025`): only that
+  year's closed trades, no open ones. "All years" shows everything together. Nothing is deleted or moved: it is a filter,
+  so it works for every account tab and "All accounts". Existing users were moved once from their saved range to "year"
+  (`spread-ledger-range-v2` flag). Stats has a "Year by year" table (`renderYears`: trades, win %, net, avg, max drawdown,
+  best month); tapping a row opens that year. Share/Export in the bar show only on Stats.
+
 ## Fix links (`?apply=`)
 - Claude can't write to anyone's ledger (no sign-in or admin keys). For corrections worked out in chat, send a link:
   `https://tomt97.github.io/spread-ledger/?apply=<base64url JSON>` with `{title, acct (name hint), steps: [...]}`. Steps:
