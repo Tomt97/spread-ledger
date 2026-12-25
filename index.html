@@ -157,6 +157,11 @@ tbody tr:last-child td{border-bottom:none}
 .rangebar{display:flex;gap:10px 14px;align-items:flex-end;flex-wrap:wrap}
 body[data-view]:not([data-view="stats"]) .statsonly{display:none}
 #years td,#years th{white-space:nowrap}
+#years tr[aria-current="true"] td{background:var(--accent-soft)}
+#years tr.total td{border-top:2px solid var(--line, #ccd)}
+.startbal{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px}
+.startbal .field{min-width:0}
+.startbal input,.startbal select{max-width:150px}
 .rangecustom{display:flex;gap:8px;flex-wrap:wrap}
 .rangecustom .field{width:160px}
 .calnav{display:flex;align-items:center;gap:6px}
@@ -356,7 +361,7 @@ body:not(.admin) .adm{display:none!important}
     <span class="hint" id="rangeHint"></span>
     <span class="spacer" style="flex:1"></span>
     <button class="btn small rw statsonly" type="button" data-act="shareOpen">Share progress</button>
-    <button class="btn small statsonly" type="button" id="exportBtn" data-act="exportXlsx">Export to Excel</button>
+    <button class="btn small" type="button" id="exportBtn" data-act="exportXlsx">Export to Excel</button>
   </section>
 
   <section class="kpis" id="kpis" aria-label="Performance summary" data-views="home stats"></section>
@@ -373,8 +378,9 @@ body:not(.admin) .adm{display:none!important}
   </div>
 
   <section class="panel card" aria-labelledby="yearsTitle" data-views="stats">
-    <div class="card-head"><h2 id="yearsTitle">Year by year</h2><span class="hint">closed trades, by the year they closed · tap a year to open it</span></div>
+    <div class="card-head"><h2 id="yearsTitle">Year by year</h2><span class="hint">closed trades, by the year they closed · tap a year to open it, or "All years" for everything together</span></div>
     <div class="scroll" id="years"></div>
+    <div id="yearsEdit"></div>
   </section>
 
   <section class="panel card" aria-labelledby="calTitle" data-views="stats">
@@ -718,7 +724,7 @@ async function removeTrade(id){
   trades = trades.filter(x => x.id !== id); lsWrite(); render(); return true;
 }
 async function saveAccount(a){
-  const clean = {name:a.name, kind:a.kind||"", createdAt:a.createdAt||Date.now()};
+  const clean = {name:a.name, kind:a.kind||"", createdAt:a.createdAt||Date.now(), start:a.start||{}};
   if (mode === "db") return dbWrite(() => col("accounts").doc(a.id).set(clean));
   const i = accountsDb.findIndex(x => x.id === a.id);
   if (i >= 0) accountsDb[i] = {...clean, id:a.id}; else accountsDb.push({...clean, id:a.id});
@@ -1246,6 +1252,8 @@ function renderKpis(S){
   const most = (() => { const c = {}; S.rows.forEach(r => c[r.e.label] = (c[r.e.label]||0)+1); return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]; })();
   $("#kpis").innerHTML = `
     <div class="kpi"><span class="label">Net P&amp;L</span><span class="v ${pnlClass(S.total)}">${n ? money(S.total) : "$0.00"}</span><span class="s">${n} closed · ${S.open.length + S.due.length} open · after ${money(S.rows.reduce((a,r)=>a+(r.e.pnl!=null?(r.t.fees||0):0),0),false)} fees</span>${(() => {
+      const y = range.key === "year" ? thisYear() : /^y\d{4}$/.test(range.key) ? range.key.slice(1) : null, st = y && startOf(y);
+      return st ? `<span class="s"><b class="${pnlClass(S.total)}">${(S.total / st * 100).toFixed(1)}%</b> on ${money0(st)} start of ${y} · now ${money0(st + S.total)}</span>` : ""; })()}${(() => {
       const ms = S.open.map(r => markOf(r.t)).filter(Boolean); if (!ms.length) return "";
       const v = ms.reduce((a, m) => a + m.pnl, 0);
       return `<span class="s">Open trades now <b class="${pnlClass(v)}">${money(v)}</b>${ms.length < S.open.length ? ` (${ms.length} of ${S.open.length})` : ""} · 15-min delayed, ${quoteTime(ms[0].at)}</span>`; })()}</div>
@@ -1327,20 +1335,58 @@ function renderStrats(S){
   </tbody></table>`;
 }
 
+/* Start-of-year balance per account (account doc `start: {"2026": 25000}`); All accounts adds them up. */
+function startOf(y, id = curAcct){
+  if (id === ALL){ let t = 0, any = false; accounts().forEach(a => { const v = +(a.start && a.start[y]); if (v > 0){ t += v; any = true; } }); return any ? t : null; }
+  const a = accounts().find(x => x.id === id), v = +(a && a.start && a.start[y]);
+  return v > 0 ? v : null;
+}
+// The owner sets it in admin mode; a member sets their own on their own ledger.
+const canEditStart = () => mode === "local" || adminOK() || (mode === "db" && !isOwnerView && !readOnly());
+function yearRows(){
+  const list = visibleTrades().filter(t => t.p), ys = new Set(tradeYears());
+  if (list.length) ys.add(thisYear());
+  return [...ys].sort().reverse().map(y => {
+    const S = computeStats(list.filter(t => { const e = evalTrade(t); return e.pnl != null && (e.closeDate || "").startsWith(y); }));
+    const months = {}; S.closed.forEach(r => { const m = r.e.closeDate.slice(0, 7); months[m] = (months[m] || 0) + r.e.pnl; });
+    const mm = Object.entries(months).sort((a, b) => b[1] - a[1]);
+    return {y, S, best: mm[0], worst: mm.length > 1 ? mm[mm.length - 1] : null, fees: S.closed.reduce((a, r) => a + (r.t.fees || 0), 0), start: startOf(y)};
+  });
+}
 function renderYears(){
   const el = $("#years"); if (!el) return;
-  const ys = tradeYears();
-  if (!ys.length){ el.innerHTML = `<div class="empty" style="padding:20px 8px">Each year's results appear here once trades close.</div>`; return; }
-  const rows = ys.map(y => { const S = computeStats(visibleTrades().filter(t => { const e = t.p && evalTrade(t); return e && e.pnl != null && (e.closeDate || "").startsWith(y); }));
-    const months = {}; S.closed.forEach(r => { const m = r.e.closeDate.slice(0, 7); months[m] = (months[m] || 0) + r.e.pnl; });
-    const best = Object.entries(months).sort((a, b) => b[1] - a[1])[0];
-    return {y, S, best}; });
-  el.innerHTML = `<table><thead><tr><th>Year</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">Net P&amp;L</th><th class="r">Avg / trade</th><th class="r">Max drawdown</th><th class="r">Best month</th></tr></thead><tbody>
-    ${rows.map(({y, S, best}) => `<tr class="click" data-range="${y === thisYear() ? "year" : "y" + y}" tabindex="0"><td><b>${y}</b>${y === thisYear() ? ' <span class="pill open">Current</span>' : ' <span class="pill flat">Archive</span>'}</td>
-      <td class="r num">${S.closed.length}</td><td class="r num">${S.winRate == null ? "—" : Math.round(S.winRate * 100) + "%"}</td>
-      <td class="r num ${pnlClass(S.total)}" style="font-weight:700">${money(S.total)}</td><td class="r num ${pnlClass(S.avg || 0)}">${S.avg == null ? "—" : money(S.avg)}</td>
-      <td class="r num loss">${S.dd ? money(-Math.abs(S.dd)) : "—"}</td><td class="r num">${best ? `${MON_N[+best[0].slice(5) - 1]} <span class="${pnlClass(best[1])}">${compactMoney(best[1])}</span>` : "—"}</td></tr>`).join("")}
+  const rows = yearRows();
+  if (!rows.length){ el.innerHTML = `<div class="empty" style="padding:20px 8px">Each year's results appear here once trades close.</div>`; renderStartEdit([]); return; }
+  const AS = computeStats(visibleTrades().filter(t => t.p));
+  const hasStart = rows.some(r => r.start);
+  const pct = (a, b) => (a / b * 100).toFixed(1) + "%";
+  const line = (key, label, pill, S, best, start, cls = "") => `<tr class="click ${cls}" data-range="${key}" tabindex="0"${range.key === key ? ' aria-current="true"' : ""}><td><b>${label}</b> ${pill}</td>
+      <td class="r num ${pnlClass(S.total)}" style="font-weight:700">${money(S.total)}</td>
+      ${hasStart ? `<td class="r num ${start ? pnlClass(S.total) : ""}">${start ? pct(S.total, start) : "—"}</td>` : ""}
+      <td class="r num">${S.winRate == null ? "—" : Math.round(S.winRate * 100) + "%"}</td><td class="r num">${S.closed.length}</td>
+      ${hasStart ? `<td class="r num">${start ? money0(start) : "—"}</td><td class="r num">${start ? money0(start + S.total) : "—"}</td>` : ""}
+      <td class="r num ${pnlClass(S.avg || 0)}">${S.avg == null ? "—" : money(S.avg)}</td>
+      <td class="r num loss">${S.dd ? money(-Math.abs(S.dd)) : "—"}</td><td class="r num">${best ? `${MON_N[+best[0].slice(5) - 1]} ${best[0].slice(2, 4) === thisYear().slice(2) || key !== "all" ? "" : "'" + best[0].slice(2, 4) + " "}<span class="${pnlClass(best[1])}">${compactMoney(best[1])}</span>` : "—"}</td></tr>`;
+  const allMonths = {}; AS.closed.forEach(r => { const m = r.e.closeDate.slice(0, 7); allMonths[m] = (allMonths[m] || 0) + r.e.pnl; });
+  const allBest = Object.entries(allMonths).sort((a, b) => b[1] - a[1])[0];
+  el.innerHTML = `<table><thead><tr><th>Year</th><th class="r">Net P&amp;L</th>${hasStart ? '<th class="r">Return</th>' : ""}<th class="r">Win %</th><th class="r">Trades</th>${hasStart ? '<th class="r">Start</th><th class="r">End</th>' : ""}<th class="r">Avg / trade</th><th class="r">Max drawdown</th><th class="r">Best month</th></tr></thead><tbody>
+    ${rows.map(({y, S, best, start}) => line(y === thisYear() ? "year" : "y" + y, y, y === thisYear() ? '<span class="pill open">Current</span>' : '<span class="pill flat">Archive</span>', S, best, start)).join("")}
+    ${rows.length > 1 || AS.closed.length !== rows[0].S.closed.length ? line("all", "All years", '<span class="pill roll">Together</span>', AS, allBest, null, "total") : ""}
   </tbody></table>`;
+  renderStartEdit(rows);
+}
+function renderStartEdit(rows){
+  const box = $("#yearsEdit"); if (!box) return;
+  if (box.contains(document.activeElement)) return;   // don't wipe what's being typed
+  if (!canEditStart()){ box.innerHTML = ""; return; }
+  if (curAcct === ALL){ box.innerHTML = `<p class="hint" style="margin:10px 0 0">Start-of-year balance: pick one account above to set it. All accounts adds the accounts' balances together.</p>`; return; }
+  const next = String(+thisYear() + 1), ys = [...new Set([next, thisYear(), ...rows.map(r => r.y)])].sort().reverse();
+  const sel = range.key === "year" ? thisYear() : /^y\d{4}$/.test(range.key) ? range.key.slice(1) : thisYear();
+  box.innerHTML = `<div class="startbal"><label class="field"><span class="label">Start-of-year balance · ${esc(acctName(curAcct))}</span>
+      <select id="sbYear">${ys.map(y => `<option value="${y}"${y === sel ? " selected" : ""}>${y}</option>`).join("")}</select></label>
+    <label class="field"><span class="label">Amount ($)</span><input type="number" id="sbAmt" min="0" step="1" inputmode="decimal" placeholder="e.g. 25000" value="${startOf(sel) || ""}"></label>
+    <button class="btn small" type="button" data-act="saveStart">Save</button><span class="hint" id="sbMsg">Shows return % and end balance for that year. Leave empty to clear.</span></div>`;
+  $("#sbYear").addEventListener("change", e => { $("#sbAmt").value = startOf(e.target.value) || ""; });
 }
 
 function renderTabs(S){
@@ -2348,9 +2394,11 @@ const X = {
   serial: iso => { const [y,m,d] = iso.split("-").map(Number); return (Date.UTC(y, m-1, d) - Date.UTC(1899, 11, 30)) / 86400000; },
 };
 // styles: 0 default, 1 header, 2 money, 3 date, 4 percent, 5 number, 6 title, 7 bold, 8 money bold, 9 subtle, 10 integer
-const XS = {hdr: 1, money: 2, date: 3, pct: 4, num: 5, title: 6, bold: 7, moneyB: 8, note: 9, int: 10};
-function xCell(r, c, v, s){
+const XS = {hdr: 1, money: 2, date: 3, pct: 4, num: 5, title: 6, bold: 7, moneyB: 8, note: 9, int: 10, link: 11};
+function xCell(r, c, v, s, f){
   const ref = X.col(c) + (r + 1);
+  if (f){ const has = !(v == null || v === "" || (typeof v === "number" && !isFinite(v)));
+    return `<c r="${ref}"${s ? ` s="${s}"` : ""}${has && typeof v === "string" ? ' t="str"' : ""}><f>${X.esc(f)}</f>${has ? `<v>${typeof v === "number" ? +v.toFixed(10) : X.esc(v)}</v>` : ""}</c>`; }
   if (v == null || v === "" || (typeof v === "number" && !isFinite(v))) return s ? `<c r="${ref}" s="${s}"/>` : "";
   if (typeof v === "number") return `<c r="${ref}"${s ? ` s="${s}"` : ""}><v>${+v.toFixed(10)}</v></c>`;
   if (v && v.date) return `<c r="${ref}" s="${XS.date}"><v>${X.serial(v.date)}</v></c>`;
@@ -2359,10 +2407,13 @@ function xCell(r, c, v, s){
 /* rows: array of arrays of {v, s} or raw values; opts: widths, freeze, filter, drawing */
 function xSheet(rows, opts = {}){
   const cols = (opts.widths || []).map((w, i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
-  const body = rows.map((row, r) => `<row r="${r+1}">${row.map((cell, c) => { const o = cell && typeof cell === "object" && !cell.date ? cell : {v: cell}; return xCell(r, c, o.v, o.s); }).join("")}</row>`).join("");
+  const links = [];
+  const body = rows.map((row, r) => `<row r="${r+1}">${row.map((cell, c) => { const o = cell && typeof cell === "object" && !cell.date ? cell : {v: cell};
+    if (o.link) links.push(`<hyperlink ref="${X.col(c)}${r + 1}" location="${X.esc(o.link)}" display="${X.esc(o.v)}"/>`);
+    return xCell(r, c, o.v, o.s, o.f); }).join("")}</row>`).join("");
   const pane = opts.freeze ? `<pane ySplit="${opts.freeze}" topLeftCell="A${opts.freeze + 1}" activePane="bottomLeft" state="frozen"/>` : "";
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"${opts.noGrid ? ' showGridLines="0"' : ""}>${pane}</sheetView></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${body}</sheetData>${opts.filter ? `<autoFilter ref="${opts.filter}"/>` : ""}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>${opts.drawing ? '<drawing r:id="rId1"/>' : ""}</worksheet>`;
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"${opts.noGrid ? ' showGridLines="0"' : ""}>${pane}</sheetView></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${body}</sheetData>${opts.filter ? `<autoFilter ref="${opts.filter}"/>` : ""}${links.length ? `<hyperlinks>${links.join("")}</hyperlinks>` : ""}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>${opts.drawing ? '<drawing r:id="rId1"/>' : ""}</worksheet>`;
 }
 const XC = {gain: "167A46", loss: "BF3226", line: "2747C7", grid: "D9D9D9"};
 function xChartXml({title, type, cat, series, catFmt, barDir}){
@@ -2390,11 +2441,11 @@ function xDrawing(anchors){
 }
 const X_STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="4"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00;[Red]\\-&quot;$&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="#,##0.00"/></numFmts>
-<fonts count="4"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="16"/><name val="Calibri"/><family val="2"/></font><font><i/><sz val="10"/><color rgb="FF5A6A63"/><name val="Calibri"/><family val="2"/></font></fonts>
+<fonts count="5"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="16"/><name val="Calibri"/><family val="2"/></font><font><i/><sz val="10"/><color rgb="FF5A6A63"/><name val="Calibri"/><family val="2"/></font><font><u/><sz val="11"/><color rgb="FF0563C1"/><name val="Calibri"/><family val="2"/></font></fonts>
 <fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3E8FB"/><bgColor indexed="64"/></patternFill></fill></fills>
 <borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FF2747C7"/></bottom><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="11"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>
+<cellXfs count="12"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
 
 /* closing price of the underlying on a date (XSP from SPX ÷ 10) */
@@ -2407,6 +2458,14 @@ function underlyingClose(sym, iso){
   return row && row[1] != null ? +(row[1] * k).toFixed(2) : null;
 }
 
+function legsText(t){
+  const p = t.p; if (!p.legs) return "";
+  return p.legs.map(l => { const q = l.q * dirOf(p) * p.qty; return `${q > 0 ? "+" : ""}${q} ${l.exp} ${fmtK(l.k)}${l.t}`; }).join(" / ");
+}
+function rollText(t){
+  const r = rollInfo(t); if (!r) return "";
+  return r.dir === "out" ? `Rolled out${r.other ? " to " + describe(r.other.p) : ""}` : r.dir === "in" ? `Rolled in${r.other ? " from " + describe(r.other.p) : ""}` : "Roll order";
+}
 function buildReport(){
   const list = visibleTrades().filter(t => t.p).filter(inRange);
   const S = computeStats(list);
@@ -2416,15 +2475,15 @@ function buildReport(){
   const H = v => ({v, s: XS.hdr}), M = v => ({v, s: XS.money}), P = v => ({v, s: XS.pct}), N = v => ({v, s: XS.num}), I = v => ({v, s: XS.int}), D = iso => iso ? {date: iso} : "";
 
   // Trades
-  const tr = [[ "Opened","Closed","Account","Strategy","Symbol","Expiration","Strikes","Type","Contracts","Entry price","Credit (+) / Debit (−)","Exit price","Exit","Underlying close on open day","Underlying close on exit day","Max profit","Max loss","Fees","P&L","Return on risk","Order"].map(H)];
+  const tr = [[ "Opened","Closed","Year closed","Account","Strategy","Symbol","Expiration","Strikes","Type","Contracts","Entry price","Credit (+) / Debit (−)","Exit price","Exit","Underlying close on open day","Underlying close on exit day","Max profit","Max loss","Fees","P&L","Return on risk","Legs","Roll","Notes","Trade ID","Order"].map(H)];
   const sorted = [...S.rows].sort((a, c) => (a.t.openDate || "").localeCompare(c.t.openDate || ""));
   for (const {t, e} of sorted){
     const rp = riskProfile(t), exitDay = e.closeDate || null;
     const uExit = t.exit && t.exit.kind === "expired" ? t.exit.settle : underlyingClose(t.p.symbol, exitDay);
-    tr.push([D(t.openDate), D(exitDay), acctName(acctOf(t)), e.label, t.p.symbol, D(e.exp), t.p.strikes.map(fmtK).join("/"), t.p.types.map(x => x === "C" ? "Call" : "Put").join("/"),
+    tr.push([D(t.openDate), D(exitDay), I(exitDay ? +exitDay.slice(0, 4) : null), acctName(acctOf(t)), e.label, t.p.symbol, D(e.exp), t.p.strikes.map(fmtK).join("/"), t.p.types.map(x => x === "C" ? "Call" : "Put").join("/"),
       I(t.p.qty), N(t.p.price), M(t.p.price == null ? null : openCash(t)), N(e.exitPrice), e.status === "expired" ? "Expired" : e.status === "closed" ? "Closed" : e.status === "due" ? "Needs settlement" : "Open",
       N(underlyingClose(t.p.symbol, t.openDate)), N(uExit), M(rp && isFinite(rp.maxP) ? rp.maxP : null), M(rp && isFinite(rp.maxL) ? rp.maxL : null),
-      M(t.fees || 0), M(e.pnl), P(e.pnl != null && rp && isFinite(rp.maxL) && rp.maxL < 0 ? e.pnl / -rp.maxL : null), t.raw || ""]);
+      M(t.fees || 0), M(e.pnl), P(e.pnl != null && rp && isFinite(rp.maxL) && rp.maxL < 0 ? e.pnl / -rp.maxL : null), legsText(t), rollText(t), t.notes || "", t.id, t.raw || ""]);
   }
   // Strategies
   const st = [["Strategy","Trades","Wins","Win rate","Net P&L","Average per trade","Gain","Loss"].map(H)];
@@ -2441,35 +2500,81 @@ function buildReport(){
   Object.keys(byM).sort().forEach(k => { const v = byM[k]; mo.push([`${MON_N[+k.slice(5) - 1]} ${k.slice(0, 4)}`, I(v.n), P(v.w / v.n), M(v.pnl), M(v.pnl > 0 ? v.pnl : null), M(v.pnl < 0 ? v.pnl : null)]); });
   const dy = [["Date","Weekday","Trades","Wins","Net P&L"].map(H)];
   Object.keys(byD).sort().forEach(k => { const v = byD[k], [y, m, d] = k.split("-").map(Number); dy.push([D(k), ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(y, m - 1, d).getDay()], I(v.n), I(v.w), M(v.pnl)]); });
-  // Summary
+  // Years: every year of this account, whatever the timeframe
+  const yrs = yearRows().reverse(), ny = yrs.length, AS = computeStats(visibleTrades().filter(t => t.p));
+  const mLabel = m => m ? `${MON_N[+m[0].slice(5) - 1]} ${compactMoney(m[1])}` : "—";
+  const yr = [["Year","Trades","Wins","Win rate","Net P&L","Start balance","Return","End balance","Average per trade","Max drawdown","Fees","Best month","Worst month","Gain","Loss"].map(H)];
+  yrs.forEach(({y, S: Y, best, worst, fees, start}, i) => { const r = i + 2;
+    yr.push([y, I(Y.closed.length), I(Y.wins.length), P(Y.winRate), M(Y.total), M(start),
+      {f: `IF(F${r}>0,E${r}/F${r},"")`, v: start ? Y.total / start : "", s: XS.pct}, {f: `IF(F${r}>0,F${r}+E${r},"")`, v: start ? start + Y.total : "", s: XS.money},
+      M(Y.avg), M(Y.dd ? -Y.dd : 0), M(fees), mLabel(best), mLabel(worst), M(Y.total > 0 ? Y.total : null), M(Y.total < 0 ? Y.total : null)]); });
+  if (ny) yr.push([{v: "All years", s: XS.bold}, {f: `SUM(B2:B${ny + 1})`, v: AS.closed.length, s: XS.int}, {f: `SUM(C2:C${ny + 1})`, v: AS.wins.length, s: XS.int},
+    {f: `IF(B${ny + 2}>0,C${ny + 2}/B${ny + 2},"")`, v: AS.winRate == null ? "" : AS.winRate, s: XS.pct}, {f: `SUM(E2:E${ny + 1})`, v: AS.total, s: XS.moneyB}, "", "", "",
+    M(AS.avg), M(AS.dd ? -AS.dd : 0), {f: `SUM(K2:K${ny + 1})`, v: yrs.reduce((a, r) => a + r.fees, 0), s: XS.money}]);
+  // Accounts side by side (All accounts only)
+  let ac = null;
+  if (curAcct === ALL && accounts().length > 1){
+    const ys = yrs.map(r => r.y);
+    ac = [["Account","Type","Closed trades","Win rate","Net P&L","Open trades", ...ys.map(y => `Net P&L ${y}`), "All years"].map(H)];
+    accounts().forEach(a => {
+      const mine = visibleTrades().filter(t => t.p && acctOf(t) === a.id); if (!mine.length) return;
+      const R = computeStats(mine.filter(inRange)), A = computeStats(mine);
+      const byY = y => A.closed.filter(r => r.e.closeDate.startsWith(y)).reduce((t, r) => t + r.e.pnl, 0);
+      ac.push([a.name, a.kind || "", I(R.closed.length), P(R.winRate), M(R.total), I(R.open.length + R.due.length), ...ys.map(y => M(byY(y))), M(A.total)]);
+    });
+    const n = ac.length;
+    if (n > 2) ac.push([{v: "Total", s: XS.bold}, "", ...ac[0].slice(2).map((_, k) => { const c = X.col(k + 2);
+      return k === 1 ? "" : {f: `SUM(${c}2:${c}${n})`, v: ac.slice(1).reduce((t, row) => t + (+(row[k + 2] && row[k + 2].v) || 0), 0), s: k === 0 || k === 3 ? XS.int : XS.moneyB}; })]);
+  }
+  // Dashboard: the main measures are formulas over the Trades sheet
+  const pi = tr[0].findIndex(h => h.v === "P&L"), fi = tr[0].findIndex(h => h.v === "Fees"), nT = tr.length;
+  const rng = `'Trades'!$${X.col(pi)}$2:$${X.col(pi)}$${nT}`, frng = `'Trades'!$${X.col(fi)}$2:$${X.col(fi)}$${nT}`;
+  const F = (f, v, s) => nT > 1 ? {f, v: v == null ? "" : v, s} : {v, s};
   const fees = S.closed.reduce((a, r) => a + (r.t.fees || 0), 0);
   const top = S.strats[0];
-  const sm = [[{v: "Spread Ledger report", s: XS.title}], [{v: `${acctLabel} · ${rangeLabel} · generated ${todayISO()}`, s: XS.note}], [],
+  const ry = range.key === "year" ? thisYear() : /^y\d{4}$/.test(range.key) ? range.key.slice(1) : null, st0 = ry && startOf(ry);
+  const info = [["Trades", "Every trade: dates, account, strikes, legs, prices paid and received, fees, P&L, rolls, notes"],
+    ["Years", "Year by year (all years), with start balance, return and end balance when set"],
+    ...(ac ? [["Accounts", "Each account side by side, by year"]] : []),
+    ["Strategies", "P&L and win rate by strategy"], ["Equity", "Cumulative P&L, trade by trade"], ["Monthly", "P&L by month"], ["Daily", "P&L by day"]];
+  const sm = [[{v: "Spread Ledger dashboard", s: XS.title}], [{v: `${acctLabel} · ${rangeLabel} · generated ${todayISO()}`, s: XS.note}], [],
     [H("Measure"), H("Value")],
-    ["Net P&L (after fees)", {v: S.closed.length ? S.total : 0, s: XS.moneyB}],
-    ["Closed trades", I(S.closed.length)], ["Open trades", I(S.open.length + S.due.length)],
-    ["Win rate", P(S.winRate)], ["Wins / losses", `${S.wins.length} / ${S.losses.length}`],
-    ["Average per trade", M(S.avg)], ["Average win", M(S.avgWin)], ["Average loss", M(S.avgLoss)],
-    ["Max drawdown", M(S.dd ? -S.dd : 0)], ["Fees on closed trades", M(fees)],
+    ["Net P&L (after fees)", F(`SUM(${rng})`, S.closed.length ? S.total : 0, XS.moneyB)],
+    ...(st0 ? [[`Start balance ${ry}`, M(st0)], ["Return on start", {f: "B5/B6", v: S.total / st0, s: XS.pct}], ["Balance now (closed trades)", {f: "B6+B5", v: st0 + S.total, s: XS.money}]] : []),
+    ["Closed trades", F(`COUNT(${rng})`, S.closed.length, XS.int)], ["Open trades", I(S.open.length + S.due.length)],
+    ["Win rate", F(`IF(COUNT(${rng})=0,"",COUNTIF(${rng},">0")/COUNT(${rng}))`, S.winRate, XS.pct)], ["Wins / losses", `${S.wins.length} / ${S.losses.length}`],
+    ["Average per trade", F(`IFERROR(AVERAGE(${rng}),"")`, S.avg, XS.money)], ["Average win", F(`IFERROR(AVERAGEIF(${rng},">0"),"")`, S.avgWin, XS.money)],
+    ["Average loss", F(`IFERROR(AVERAGEIF(${rng},"<0"),"")`, S.avgLoss, XS.money)],
+    ["Max drawdown", M(S.dd ? -S.dd : 0)], ["Fees on closed trades", F(`SUMIFS(${frng},${rng},"<>")`, fees, XS.money)],
     ["Top strategy", top ? `${top.name} (${money(top.pnl)}, ${top.n} trades)` : "—"],
-    [], [{v: "Charts read from the Equity, Strategies and Monthly sheets. Underlying closes come from the site's daily price list.", s: XS.note}]];
-  return {S, sheets: [
-    {name: "Summary", rows: sm, widths: [26, 34], noGrid: true},
-    {name: "Trades", rows: tr, widths: [11,11,16,26,8,11,20,10,9,10,13,9,15,14,14,12,12,10,12,10,70], freeze: 1, filter: `A1:${X.col(tr[0].length - 1)}${tr.length}`},
+    [], [H("Sheets (click to open)"), H("What's in it")],
+    ...info.map(([n, d]) => [{v: n, s: XS.link, link: `'${n}'!A1`}, d]),
+    [], [{v: "Net P&L, trade count, win rate, averages and fees are formulas over the Trades sheet: they show the math and update if you correct a trade there. Max drawdown and the other sheets are values from the app.", s: XS.note}],
+    [{v: "Each sheet has a \"← Dashboard\" link at the end of its header row.", s: XS.note}]];
+  const sheets = [
+    {name: "Dashboard", rows: sm, widths: [28, 46], noGrid: true},
+    {name: "Trades", rows: tr, widths: [11,11,8,16,26,8,11,20,10,9,10,13,9,15,14,14,12,12,10,12,10,40,34,40,22,70], freeze: 1, filter: `A1:${X.col(tr[0].length - 1)}${tr.length}`},
+    {name: "Years", rows: yr, widths: [10,8,8,9,13,13,9,13,14,13,10,16,16,11,11], freeze: 1},
+    ...(ac ? [{name: "Accounts", rows: ac, widths: [22,16,9,9,13,8, ...yrs.map(() => 13), 13], freeze: 1}] : []),
     {name: "Strategies", rows: st, widths: [30,8,8,10,14,16,12,12], freeze: 1},
     {name: "Equity", rows: eq, widths: [6,11,28,12,15], freeze: 1},
     {name: "Monthly", rows: mo, widths: [12,8,10,14,12,12], freeze: 1},
     {name: "Daily", rows: dy, widths: [11,9,8,7,14], freeze: 1},
-  ], counts: {eq: eq.length - 1, st: st.length - 1, mo: mo.length - 1}, acctLabel};
+  ];
+  sheets.slice(1).forEach(sh => { sh.rows[0].push({v: "← Dashboard", s: XS.link, link: "'Dashboard'!A1"}); sh.widths.push(13); });
+  return {S, sheets, counts: {eq: eq.length - 1, st: st.length - 1, mo: mo.length - 1, yr: ny}, acctLabel};
 }
 
 async function exportExcel(btn){
   const JSZip = await loadZipLib();
   const rep = buildReport(), zip = new JSZip();
   const charts = [];
-  if (rep.counts.eq) charts.push({title: "Cumulative P&L", type: "line", cat: {ref: `'Equity'!$B$2:$B$${rep.counts.eq + 1}`, num: true}, catFmt: "mmm d", series: [{name: "Cumulative P&L", ref: `'Equity'!$E$2:$E$${rep.counts.eq + 1}`, color: XC.line}], at: {c1: 3, r1: 1, c2: 13, r2: 19}});
-  if (rep.counts.mo) charts.push({title: "P&L by month", type: "bar", cat: {ref: `'Monthly'!$A$2:$A$${rep.counts.mo + 1}`}, series: [{name: "Gain", ref: `'Monthly'!$E$2:$E$${rep.counts.mo + 1}`, color: XC.gain}, {name: "Loss", ref: `'Monthly'!$F$2:$F$${rep.counts.mo + 1}`, color: XC.loss}], at: {c1: 3, r1: 20, c2: 13, r2: 38}});
-  if (rep.counts.st) charts.push({title: "P&L by strategy", type: "bar", barDir: "bar", cat: {ref: `'Strategies'!$A$2:$A$${rep.counts.st + 1}`}, series: [{name: "Gain", ref: `'Strategies'!$G$2:$G$${rep.counts.st + 1}`, color: XC.gain}, {name: "Loss", ref: `'Strategies'!$H$2:$H$${rep.counts.st + 1}`, color: XC.loss}], at: {c1: 3, r1: 39, c2: 13, r2: 39 + Math.max(14, rep.counts.st * 2 + 4)}});
+  const defs = [];
+  if (rep.counts.yr) defs.push({h: 18, title: "Net P&L by year", type: "bar", cat: {ref: `'Years'!$A$2:$A$${rep.counts.yr + 1}`}, series: [{name: "Gain", ref: `'Years'!$N$2:$N$${rep.counts.yr + 1}`, color: XC.gain}, {name: "Loss", ref: `'Years'!$O$2:$O$${rep.counts.yr + 1}`, color: XC.loss}]});
+  if (rep.counts.eq) defs.push({h: 18, title: "Cumulative P&L", type: "line", cat: {ref: `'Equity'!$B$2:$B$${rep.counts.eq + 1}`, num: true}, catFmt: "mmm d", series: [{name: "Cumulative P&L", ref: `'Equity'!$E$2:$E$${rep.counts.eq + 1}`, color: XC.line}]});
+  if (rep.counts.mo) defs.push({h: 18, title: "P&L by month", type: "bar", cat: {ref: `'Monthly'!$A$2:$A$${rep.counts.mo + 1}`}, series: [{name: "Gain", ref: `'Monthly'!$E$2:$E$${rep.counts.mo + 1}`, color: XC.gain}, {name: "Loss", ref: `'Monthly'!$F$2:$F$${rep.counts.mo + 1}`, color: XC.loss}]});
+  if (rep.counts.st) defs.push({h: Math.max(14, rep.counts.st * 2 + 4), title: "P&L by strategy", type: "bar", barDir: "bar", cat: {ref: `'Strategies'!$A$2:$A$${rep.counts.st + 1}`}, series: [{name: "Gain", ref: `'Strategies'!$G$2:$G$${rep.counts.st + 1}`, color: XC.gain}, {name: "Loss", ref: `'Strategies'!$H$2:$H$${rep.counts.st + 1}`, color: XC.loss}]});
+  let r0 = 1; defs.forEach(c => { c.at = {c1: 3, r1: r0, c2: 13, r2: r0 + c.h}; r0 += c.h + 1; charts.push(c); });
   const sheets = rep.sheets;
   sheets.forEach((sh, i) => zip.file(`xl/worksheets/sheet${i + 1}.xml`, xSheet(sh.rows, {...sh, drawing: i === 0 && charts.length})));
   if (charts.length){
@@ -2479,14 +2584,14 @@ async function exportExcel(btn){
     charts.forEach((c, i) => zip.file(`xl/charts/chart${i + 1}.xml`, xChartXml(c)));
   }
   const trades = sheets.findIndex(s => s.name === "Trades");
-  zip.file("xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s, i) => `<sheet name="${X.esc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="${trades}" hidden="1">'Trades'!$${sheets[trades].filter.replace(":", ":$").replace(/([A-Z]+)(\d+)/g, "$1$$$2")}</definedName></definedNames></workbook>`);
+  zip.file("xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s, i) => `<sheet name="${X.esc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="${trades}" hidden="1">'Trades'!$${sheets[trades].filter.replace(":", ":$").replace(/([A-Z]+)(\d+)/g, "$1$$$2")}</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`);
   zip.file("xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
   zip.file("xl/styles.xml", X_STYLES);
   zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
   zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${charts.length ? `<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>${charts.map((c, i) => `<Override PartName="/xl/charts/chart${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>`).join("")}` : ""}</Types>`);
   const blob = await zip.generateAsync({type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
   const b = rangeBounds();
-  const name = `SpreadLedger_${rep.acctLabel.replace(/[^A-Za-z0-9]+/g, "-")}_${range.key === "all" ? "all" : range.key}_${todayISO()}.xlsx`;
+  const name = `SpreadLedger_${rep.acctLabel.replace(/[^A-Za-z0-9]+/g, "-")}_${range.key === "year" ? thisYear() : range.key}_${todayISO()}.xlsx`;
   window.__lastExport = {name, blob};
   const url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -3095,6 +3200,17 @@ document.addEventListener("click", async ev => {
   }
   if (act === "acctBackdrop" && ev.target !== a) return;
   if (act === "acctClose" || act === "acctBackdrop") return closeAcctSheet();
+  if (act === "saveStart"){
+    if (!canEditStart() || curAcct === ALL) return;
+    const y = $("#sbYear").value, raw = $("#sbAmt").value.trim(), amt = raw === "" ? 0 : Number(raw);
+    if (!(amt >= 0 && isFinite(amt))){ $("#sbMsg").textContent = "Enter a dollar amount, e.g. 25000."; return; }
+    const cur = accounts().find(x => x.id === curAcct); if (!cur) return;
+    const start = {...(cur.start || {})}; if (amt > 0) start[y] = Math.round(amt * 100) / 100; else delete start[y];
+    const {virtual, ...rest} = cur;
+    a.disabled = true; const ok = await saveAccount({...rest, start}); a.disabled = false;
+    if (ok){ document.activeElement?.blur(); $("#sbMsg").textContent = amt > 0 ? `Saved ${money0(amt)} for ${y}.` : `Cleared ${y}.`; render(); }
+    return;
+  }
   if (act === "acctSave"){
     const id = a.dataset.id, name = $("#an-"+CSS.escape(id)).value.trim();
     if (!name){ $("#acErr").textContent = "Give the account a name."; return; }

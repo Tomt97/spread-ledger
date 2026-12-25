@@ -193,7 +193,16 @@ with Firebase Auth + Firestore (`firestore.rules`, published by the owner in the
   year's closed trades, no open ones. "All years" shows everything together. Nothing is deleted or moved: it is a filter,
   so it works for every account tab and "All accounts". Existing users were moved once from their saved range to "year"
   (`spread-ledger-range-v2` flag). Stats has a "Year by year" table (`renderYears`: trades, win %, net, avg, max drawdown,
-  best month); tapping a row opens that year. Share/Export in the bar show only on Stats.
+  best month) with an "All years" row (tap = everything together). Share shows only on Stats; Export to Excel on every tab.
+- Start-of-year balance (owner's request): account doc `start: {"2026": 25000}` (`startOf`, All accounts = sum). Set under the
+  Year table: the owner in admin mode, a member on their own ledger (`canEditStart`). Adds Return / Start / End to the
+  Year table, the year's return % on the Net P&L card, and the Excel Dashboard/Years sheets.
+
+## Excel export (`buildReport`/`exportExcel`, hand-written xlsx via JSZip)
+- Sheets: Dashboard (measures + clickable sheet list + 4 charts), Trades (every field incl. legs, roll, notes, trade ID),
+  Years (all years, whatever the timeframe), Accounts (All accounts only), Strategies, Equity, Monthly, Daily. Each sheet's
+  header row ends with a "← Dashboard" link. Dashboard Net P&L, counts, win rate, averages and fees are formulas over
+  Trades (cached values + `fullCalcOnLoad`) so it can be checked; drawdown and other sheets are values. Checked in LibreOffice.
 
 ## Fix links (`?apply=`)
 - Claude can't write to anyone's ledger (no sign-in or admin keys). For corrections worked out in chat, send a link:
